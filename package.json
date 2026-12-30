@@ -1,5 +1,8 @@
 {
   "name": "inkrivet",
+  "description": "Visual CMS for Astro",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Khr0x/inkrivet.git" },
   "private": true,
   "packageManager": "pnpm@10.33.1",
   "engines": {
