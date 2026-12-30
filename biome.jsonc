@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "root": true,
+  "files": {
+    "includes": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.mjs",
+      "**/*.astro",
+      "!**/dist",
+      "!**/.astro",
+      "!crates",
+      "!target",
+      "!.inkrivet",
+      // Generated from the contract.
+      "!packages/client/src/schema.ts",
+      // shadcn components are kept as they come, so they can be updated.
+      "!packages/ui/src/components"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  // The order of imports is left to whoever writes them.
+  "assist": { "enabled": false },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        // Suggests `<fieldset>` for any `role="group"`, even where there are no fields.
+        "useSemanticElements": "off"
+      },
+      "correctness": { "noUndeclaredDependencies": "error" },
+      "style": {
+        // With `noUncheckedIndexedAccess`, `!` says it is already known to exist.
+        "noNonNullAssertion": "off"
+      },
+      "suspicious": { "noImportCycles": "error" }
+    }
+  },
+  "overrides": [
+    {
+      // Biome does not see what the template uses from the code above. `astro check` covers that.
+      "includes": ["**/*.astro"],
+      "linter": { "rules": { "correctness": { "noUnusedImports": "off", "noUnusedVariables": "off" } } }
+    }
+  ]
+}

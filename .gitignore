@@ -1,0 +1,9 @@
+/target
+/node_modules
+.wrangler/
+/crates/worker/build
+/packages/*/node_modules
+/apps/*/node_modules
+/apps/*/dist
+.astro/
+/.inkrivet/
