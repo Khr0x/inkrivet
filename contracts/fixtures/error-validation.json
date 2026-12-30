@@ -1,0 +1,8 @@
+{
+  "code": "validation_failed",
+  "message": "The document has fields to fix.",
+  "issues": [
+    { "code": "required", "pageId": "pg_home", "blockId": "blk_intro", "field": "title" },
+    { "code": "missing_page", "field": "globals.navigation.0.pageId" }
+  ]
+}

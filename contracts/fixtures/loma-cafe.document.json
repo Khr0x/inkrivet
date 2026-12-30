@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "theme": "loma",
+  "languages": [
+    { "code": "en", "label": "English" },
+    { "code": "es", "label": "Español" }
+  ],
+  "globals": {
+    "name": "Loma Café",
+    "navigation": [
+      { "pageId": "pg_home", "label": "Home" }
+    ],
+    "footer": "Tuxtla Gutiérrez, Chiapas"
+  },
+  "pages": [
+    {
+      "id": "pg_home",
+      "path": "/",
+      "layout": "default",
+      "seo": {
+        "title": "Loma Café | Specialty coffee from Chiapas",
+        "description": "Discover our coffees and how we grow and roast them.",
+        "index": true
+      },
+      "blocks": [
+        {
+          "id": "blk_intro",
+          "type": "hero",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "eyebrow": "Coffee from Chiapas",
+            "title": "From the mountains to your cup.",
+            "description": "Specialty coffee, grown and roasted in Chiapas.",
+            "imageId": "img_farm",
+            "imageAlt": "Ripe coffee cherries in front of the Chiapas mountains",
+            "ctaLabel": "Explore coffees",
+            "ctaHref": "#coffees",
+            "align": "left"
+          }
+        },
+        {
+          "id": "blk_menu",
+          "type": "products",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "anchor": "coffees",
+            "title": "Our coffees",
+            "items": [
+              { "name": "Altura", "priceMinor": 19500, "currency": "MXN" }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "redirects": []
+}
