@@ -1,0 +1,121 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import type { PieceProps } from "../../cms/pieces.ts";
+import Icon from "../Icon.astro";
+
+interface Props {
+  value: PieceProps<"button">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const { icon } = value;
+/** The ones that say where it leads go after its text. */
+const after = icon === "arrow" || icon === "outside";
+---
+
+<p data-align={value.align} data-stretch={value.stretch}>
+  <a
+    class="action"
+    data-look={value.look}
+    data-size={value.size}
+    data-fill={value.fill}
+    href={value.href}
+    target={value.opens === "new" ? "_blank" : undefined}
+    rel={value.opens === "new" ? "noopener" : undefined}
+  >
+    {icon !== "none" && !after && <Icon name={icon} />}
+    <span {...ctx.fieldAttrs("label")}>{value.label}</span>
+    {icon !== "none" && after && <Icon name={icon} />}
+    {value.opens === "new" && <span class="unseen">(opens in a new tab)</span>}
+  </a>
+</p>
+
+<style>
+  p {
+    margin: 0;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    padding: 0.9em 1.4em;
+    border: 2px solid var(--fill, var(--button));
+    border-radius: var(--corner);
+    background: var(--fill, var(--button));
+    color: var(--on-fill, var(--on-button));
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .action:hover,
+  [data-look="outline"] {
+    border-color: var(--text);
+    background: transparent;
+    color: var(--text);
+  }
+  [data-look="outline"]:hover {
+    background: var(--text);
+    color: var(--ground);
+  }
+  [data-look="plain"],
+  [data-look="plain"]:hover {
+    padding: 0.35em 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
+  }
+  [data-size="small"] {
+    font-size: 0.9375rem;
+  }
+  [data-size="large"] {
+    font-size: 1.25rem;
+  }
+  [data-size="huge"] {
+    font-size: 1.5rem;
+  }
+  [data-stretch="yes"] > .action {
+    display: flex;
+  }
+  /* What goes on each one is what `site.css` puts on that background. */
+  [data-fill="cobalt"] {
+    --fill: var(--main);
+    --on-fill: #fff;
+  }
+  [data-fill="ink"] {
+    --fill: var(--dark);
+    --on-fill: #fff;
+  }
+  [data-fill="pink"] {
+    --fill: var(--accent);
+    --on-fill: var(--dark);
+  }
+  [data-fill="yellow"] {
+    --fill: var(--bright);
+    --on-fill: var(--dark);
+  }
+  [data-fill="mist"] {
+    --fill: var(--light);
+    --on-fill: var(--dark);
+  }
+  [data-fill="white"] {
+    --fill: #fff;
+    --on-fill: var(--dark);
+  }
+  .unseen {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

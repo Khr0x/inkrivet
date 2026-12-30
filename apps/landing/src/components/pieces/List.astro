@@ -1,0 +1,66 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import type { PieceProps } from "../../cms/pieces.ts";
+
+interface Props {
+  value: PieceProps<"list">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+// In order only if it is numbered.
+const List = value.marks === "number" ? "ol" : "ul";
+---
+
+<List class={value.marks} {...ctx.fieldAttrs("items")}>
+  {
+    value.items.map(({ text }, index) => (
+      <li>
+        <span {...ctx.fieldAttrs(`items.${index}.text`)}>{text}</span>
+      </li>
+    ))
+  }
+</List>
+
+<style>
+  ul,
+  ol {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: item;
+  }
+  li {
+    position: relative;
+    padding-left: 2rem;
+  }
+  li::before {
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+  .check li::before {
+    top: 0.35em;
+    width: 1.05rem;
+    height: 0.6rem;
+    border: solid var(--text);
+    border-width: 0 0 3px 3px;
+    content: "";
+    transform: rotate(-45deg) scale(0.85);
+  }
+  .dot li::before {
+    top: 0.5em;
+    left: 0.25rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--text);
+    content: "";
+  }
+  .number li::before {
+    content: counter(item) ".";
+    counter-increment: item;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

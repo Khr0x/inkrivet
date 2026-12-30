@@ -1,0 +1,45 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import type { Look } from "../cms/look.ts";
+
+interface Props {
+  value: Pick<Look, "photo" | "photoFocus" | "shade">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const image = value.photo && ctx.media(value.photo);
+---
+
+{
+  image && (
+    <div class="backdrop" data-photo-focus={value.photoFocus} data-shade={value.shade} {...ctx.fieldAttrs("photo")}>
+      {/* Decoration: whatever has to be known is in the texts. */}
+      <img src={image.url} width={image.width} height={image.height} alt="" loading="lazy" />
+    </div>
+  )
+}
+
+<style>
+  /* Behind everything in its section, over its color. `site.css` makes room for it. */
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus);
+    opacity: 0.2;
+  }
+  [data-shade="medium"] img {
+    opacity: 0.45;
+  }
+  [data-shade="light"] img {
+    opacity: 0.75;
+  }
+</style>

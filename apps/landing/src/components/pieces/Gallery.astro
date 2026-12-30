@@ -1,0 +1,89 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Lightbox from "@inkrivet/astro/Lightbox.astro";
+import type { PieceProps } from "../../cms/pieces.ts";
+
+interface Props {
+  value: PieceProps<"gallery">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const enlarges = value.enlarge === "yes";
+---
+
+<Lightbox ctx={ctx} enabled={enlarges}>
+  <ul
+    data-across={value.across}
+    data-gap={value.gap}
+    data-shape={value.shape}
+    data-corners={value.corners}
+    {...ctx.fieldAttrs("images")}
+  >
+    {
+      value.images.map(({ imageId, alt, caption }, index) => {
+        const { url, width, height } = ctx.media(imageId);
+        const Frame = enlarges ? "a" : "div";
+        return (
+          <li {...ctx.fieldAttrs(`images.${index}.imageId`)}>
+            <Frame class="frame" {...(enlarges && { href: url, "data-caption": caption || undefined })}>
+              <img src={url} width={width} height={height} alt={alt} loading="lazy" />
+            </Frame>
+            {caption && <p {...ctx.fieldAttrs(`images.${index}.caption`)}>{caption}</p>}
+          </li>
+        );
+      })
+    }
+  </ul>
+</Lightbox>
+
+<style>
+  ul {
+    --across: 3;
+    display: grid;
+    grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-across="two"] {
+    --across: 2;
+  }
+  [data-across="four"] {
+    --across: 4;
+  }
+  [data-gap="none"] {
+    gap: 0;
+  }
+  [data-gap="large"] {
+    gap: clamp(1rem, 3.5cqi, 2rem);
+  }
+  .frame {
+    display: block;
+  }
+  a.frame {
+    cursor: zoom-in;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--round);
+    object-fit: cover;
+  }
+  p {
+    margin: 0.5rem 0 0;
+    color: var(--soft);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  /* In a narrow column they would be too small. */
+  @container (max-width: 30rem) {
+    [data-across="three"],
+    [data-across="four"] {
+      --across: 2;
+    }
+  }
+</style>

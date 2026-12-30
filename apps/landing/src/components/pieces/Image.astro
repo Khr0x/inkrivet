@@ -1,0 +1,45 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import type { PieceProps } from "../../cms/pieces.ts";
+
+interface Props {
+  value: PieceProps<"image">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const image = ctx.media(value.imageId);
+const Frame = value.href ? "a" : "div";
+const target = value.href && {
+  href: value.href,
+  ...(value.opens === "new" && { target: "_blank", rel: "noopener" }),
+};
+---
+
+<figure data-align={value.align} data-width={value.width} data-shape={value.shape}>
+  <Frame class="frame" data-corners={value.corners} data-focus={value.focus} {...target}>
+    <img
+      src={image.url}
+      width={image.width}
+      height={image.height}
+      alt={value.alt}
+      loading="lazy"
+      {...ctx.fieldAttrs("imageId")}
+    />
+  </Frame>
+  {value.caption && <figcaption {...ctx.fieldAttrs("caption")}>{value.caption}</figcaption>}
+</figure>
+
+<style>
+  .frame {
+    display: block;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--round);
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+</style>

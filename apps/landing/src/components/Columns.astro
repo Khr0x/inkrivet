@@ -1,0 +1,102 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Columns from "@inkrivet/astro/Columns.astro";
+import type { ColumnsProps } from "../cms/blocks/columns.ts";
+import { lookAttrs } from "../cms/look.ts";
+import Backdrop from "./Backdrop.astro";
+import Button from "./pieces/Button.astro";
+import Card from "./pieces/Card.astro";
+import Faq from "./pieces/Faq.astro";
+import Gallery from "./pieces/Gallery.astro";
+import Heading from "./pieces/Heading.astro";
+import Image from "./pieces/Image.astro";
+import List from "./pieces/List.astro";
+import Separator from "./pieces/Separator.astro";
+import Testimonial from "./pieces/Testimonial.astro";
+import Text from "./pieces/Text.astro";
+import Video from "./pieces/Video.astro";
+
+interface Props {
+  value: ColumnsProps;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const pieces = {
+  heading: Heading,
+  text: Text,
+  image: Image,
+  button: Button,
+  list: List,
+  card: Card,
+  video: Video,
+  gallery: Gallery,
+  faq: Faq,
+  testimonial: Testimonial,
+  separator: Separator,
+};
+---
+
+<section
+  id={value.anchor || undefined}
+  class="ground"
+  {...lookAttrs(value)}
+  data-width={value.width}
+  data-gap={value.gap}
+  data-stack={value.stack}
+  data-height={value.height}
+  data-position={value.position}
+  {...ctx.blockAttrs()}
+>
+  <Backdrop value={value} ctx={ctx} />
+  <Columns class="row" ctx={ctx} value={value.columns} pieces={pieces} />
+</section>
+
+<style>
+  section {
+    --column-gap: clamp(1.75rem, 3.5vw, 3.5rem);
+    --piece-gap: 1.375rem;
+    display: grid;
+    padding: var(--space-above) var(--edge) var(--space-below);
+  }
+  section > :global(.row) {
+    width: 100%;
+    margin-inline: auto;
+  }
+  [data-width="medium"] > :global(.row) {
+    max-width: 64rem;
+  }
+  [data-width="narrow"] > :global(.row) {
+    max-width: 42rem;
+  }
+  [data-width="full"] {
+    padding-inline: 0;
+  }
+  [data-gap="small"] {
+    --column-gap: 0.875rem;
+  }
+  [data-gap="large"] {
+    --column-gap: clamp(2.5rem, 7vw, 7rem);
+  }
+  [data-stack="none"] {
+    --piece-gap: 0px;
+  }
+  [data-stack="small"] {
+    --piece-gap: 0.625rem;
+  }
+  [data-stack="large"] {
+    --piece-gap: 2.75rem;
+  }
+  [data-height="half"] {
+    min-height: 50svh;
+  }
+  [data-height="screen"] {
+    min-height: 100svh;
+  }
+  [data-position="middle"] {
+    --column-align: center;
+  }
+  [data-position="bottom"] {
+    --column-align: end;
+  }
+</style>

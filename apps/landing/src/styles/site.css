@@ -1,0 +1,409 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+
+/*
+ * How the whole site looks is chosen in the panel, among the options of `cms/site.ts`. The
+ * first one of each is also what `:root` has.
+ */
+:root {
+  --main: #1f3bff;
+  --dark: #0a0f33;
+  --accent: #ff9ad5;
+  --bright: #ffd92e;
+  --light: #ecefff;
+  /* Needs a look, where `bright` would not stand out. */
+  --signal: #f0389f;
+
+  --font-text: "Archivo Variable", system-ui, sans-serif;
+  --font-display: var(--font-text);
+  --corner: 0px;
+
+  --edge: clamp(1.25rem, 5vw, 5rem);
+  --gap: clamp(3.5rem, 9vw, 7.5rem);
+}
+[data-palette="forest"] {
+  --main: #0a6b4e;
+  --dark: #06281f;
+  --accent: #ffb39c;
+  --bright: #d9f35a;
+  --light: #ecf5ee;
+  --signal: #e2452a;
+}
+[data-palette="violet"] {
+  --main: #6a26f5;
+  --dark: #1a0b38;
+  --accent: #7ff0cf;
+  --bright: #ffbe55;
+  --light: #f2edff;
+  --signal: #e62f7d;
+}
+[data-palette="ember"] {
+  --main: #c42a10;
+  --dark: #2b0f0a;
+  --accent: #ffc3a3;
+  --bright: #ffd766;
+  --light: #fff1ea;
+  --signal: #2463eb;
+}
+[data-font="geometric"] {
+  --font-text: "Space Grotesk Variable", system-ui, sans-serif;
+}
+[data-font="serif"] {
+  --font-display: "Fraunces Variable", Georgia, serif;
+}
+[data-font="mono"] {
+  --font-display: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+[data-buttons="rounded"] {
+  --corner: 0.625rem;
+}
+[data-buttons="pill"] {
+  --corner: 999px;
+}
+
+/*
+ * What goes on each background, named after the first palette. `mark` and `alert` are for
+ * drawings: what went well and what needs a look. `tint` is `mark` for words. Text always has at
+ * least 4.5:1, in every palette: `tests/e2e/theme.test.mjs` checks it. A photo behind a section is
+ * the exception: that depends on the photo.
+ */
+.ground {
+  background: var(--ground);
+  color: var(--text);
+}
+[data-background="cobalt"] {
+  --ground: var(--main);
+  --text: #fff;
+  --soft: color-mix(in srgb, #fff 86%, var(--main));
+  --rule: rgb(255 255 255 / 0.28);
+  --mark: var(--accent);
+  --tint: color-mix(in srgb, var(--accent) 45%, #fff);
+  --alert: var(--bright);
+  --button: var(--bright);
+  --on-button: var(--dark);
+}
+[data-background="ink"] {
+  --ground: var(--dark);
+  --text: #fff;
+  --soft: color-mix(in srgb, var(--light) 76%, var(--dark));
+  --rule: rgb(255 255 255 / 0.2);
+  --mark: var(--accent);
+  --tint: var(--accent);
+  --alert: var(--bright);
+  --button: var(--bright);
+  --on-button: var(--dark);
+}
+[data-background="pink"],
+[data-background="yellow"],
+[data-background="mist"],
+[data-background="white"] {
+  --text: var(--dark);
+  --rule: color-mix(in srgb, var(--dark) 28%, transparent);
+  --mark: var(--main);
+  --tint: color-mix(in srgb, var(--main) 50%, var(--dark));
+  --alert: var(--signal);
+  --button: var(--dark);
+  --on-button: #fff;
+}
+[data-background="pink"] {
+  --ground: var(--accent);
+  --soft: color-mix(in srgb, var(--dark) 83%, var(--accent));
+  --alert: var(--bright);
+}
+[data-background="yellow"] {
+  --ground: var(--bright);
+  --soft: color-mix(in srgb, var(--dark) 80%, var(--bright));
+}
+[data-background="mist"],
+[data-background="white"] {
+  --ground: var(--light);
+  --soft: color-mix(in srgb, var(--dark) 72%, var(--light));
+  --rule: color-mix(in srgb, var(--dark) 18%, transparent);
+  --tint: var(--main);
+  --button: var(--main);
+}
+[data-background="white"] {
+  --ground: #fff;
+}
+
+/*
+ * The space around each section. One with another usual space sets `--gap-above` or
+ * `--gap-below`, and what is chosen makes it larger or smaller.
+ */
+.ground {
+  --space-above: calc(var(--gap-above, var(--gap)) * var(--above, 1));
+  --space-below: calc(var(--gap-below, var(--gap)) * var(--below, 1));
+}
+[data-above="none"] {
+  --above: 0;
+}
+[data-above="tiny"] {
+  --above: 0.25;
+}
+[data-above="small"] {
+  --above: 0.5;
+}
+[data-above="large"] {
+  --above: 1.5;
+}
+[data-above="huge"] {
+  --above: 2.25;
+}
+[data-below="none"] {
+  --below: 0;
+}
+[data-below="tiny"] {
+  --below: 0.25;
+}
+[data-below="small"] {
+  --below: 0.5;
+}
+[data-below="large"] {
+  --below: 1.5;
+}
+[data-below="huge"] {
+  --below: 2.25;
+}
+[data-sides="small"] {
+  --edge: clamp(0.75rem, 2vw, 2rem);
+}
+[data-sides="large"] {
+  --edge: clamp(1.75rem, 10vw, 11rem);
+}
+[data-sides="huge"] {
+  --edge: clamp(2.25rem, 17vw, 19rem);
+}
+[data-inner] {
+  --inner: 1;
+}
+[data-inner="small"] {
+  --inner: 0.5;
+}
+[data-inner="large"] {
+  --inner: 1.5;
+}
+[data-inner="huge"] {
+  --inner: 2.25;
+}
+
+/* How the photos are cut, and their corners. */
+:root {
+  --focus: 50% 50%;
+  --round: 0;
+}
+:is([data-focus="top"], [data-photo-focus="top"]) {
+  --focus: 50% 0;
+}
+:is([data-focus="bottom"], [data-photo-focus="bottom"]) {
+  --focus: 50% 100%;
+}
+:is([data-focus="left"], [data-photo-focus="left"]) {
+  --focus: 0 50%;
+}
+:is([data-focus="right"], [data-photo-focus="right"]) {
+  --focus: 100% 50%;
+}
+:is([data-focus="top-left"], [data-photo-focus="top-left"]) {
+  --focus: 0 0;
+}
+:is([data-focus="top-right"], [data-photo-focus="top-right"]) {
+  --focus: 100% 0;
+}
+:is([data-focus="bottom-left"], [data-photo-focus="bottom-left"]) {
+  --focus: 0 100%;
+}
+:is([data-focus="bottom-right"], [data-photo-focus="bottom-right"]) {
+  --focus: 100% 100%;
+}
+[data-corners="small"] {
+  --round: 0.5rem;
+}
+[data-corners="medium"] {
+  --round: 1rem;
+}
+[data-corners="large"] {
+  --round: 2rem;
+}
+[data-corners="huge"] {
+  --round: 4rem;
+}
+[data-shape="wide"] img {
+  aspect-ratio: 16 / 9;
+}
+[data-shape="square"] img {
+  aspect-ratio: 1;
+}
+[data-shape="tall"] img {
+  aspect-ratio: 4 / 5;
+}
+
+/* An image, a video or a gallery inside its column. On a phone they take all of it. */
+figure[data-width] {
+  margin: 0;
+}
+figure[data-width] > figcaption {
+  margin-top: 0.75rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+@container (min-width: 20rem) {
+  figure[data-width="most"] {
+    width: 75%;
+  }
+  figure[data-width="half"] {
+    width: 50%;
+  }
+  figure[data-width="third"] {
+    width: 33.3333%;
+  }
+}
+figure[data-width][data-align="center"] {
+  margin-inline: auto;
+}
+figure[data-width][data-align="right"] {
+  margin-left: auto;
+}
+
+/* A section with a photo behind. */
+section:has(> .backdrop) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The size of a text, over its usual one. On a phone there is less room to grow. */
+:root {
+  --zoom: 1;
+}
+[data-title-size="small"],
+[data-description-size="small"],
+article[data-size="small"] {
+  --zoom: 0.8;
+}
+[data-title-size="large"],
+[data-description-size="large"],
+article[data-size="large"] {
+  --zoom: 1.2;
+}
+[data-title-size="huge"],
+[data-description-size="huge"],
+article[data-size="huge"] {
+  --zoom: 1.4;
+}
+@media (min-width: 60rem) {
+  [data-title-size="large"] {
+    --zoom: 1.35;
+  }
+  [data-title-size="huge"] {
+    --zoom: 1.75;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--light);
+  color: var(--dark);
+  font: 400 1.0625rem / 1.55 var(--font-text);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* The width of the letters sets the tone, more than their size. */
+.display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: 122%;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+  /* A large one may not fit in a phone. */
+  overflow-wrap: break-word;
+}
+h2.display {
+  font-size: calc(clamp(2rem, 4.6vw, 4rem) * var(--zoom));
+}
+h3.display {
+  font-size: calc(clamp(1.6rem, 3vw, 2.5rem) * var(--zoom));
+}
+.lead {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--soft);
+  font-size: calc(clamp(1.0625rem, 1.4vw, 1.25rem) * var(--zoom));
+  text-wrap: pretty;
+}
+.button {
+  display: inline-block;
+  padding: 0.95rem 1.5rem;
+  border: 2px solid var(--button);
+  border-radius: var(--corner);
+  background: var(--button);
+  color: var(--on-button);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.button:hover {
+  background: transparent;
+  color: var(--text);
+}
+
+/* Some words of a text. */
+[data-tone="accent"] {
+  color: var(--tint);
+}
+[data-tone="soft"] {
+  color: var(--soft);
+}
+[data-tone="highlight"] {
+  padding-inline: 0.18em;
+  background: var(--button);
+  color: var(--on-button);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Of the texts of a section, and of the pieces that can be aligned inside a column. */
+[data-align="center"] {
+  text-align: center;
+}
+[data-align="right"] {
+  text-align: right;
+}
+
+.copy[data-align="center"] > * {
+  justify-self: center;
+}
+.copy[data-align="right"] > * {
+  justify-self: end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-play-state: paused !important;
+    transition: none !important;
+  }
+}

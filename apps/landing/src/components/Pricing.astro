@@ -1,0 +1,138 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Text from "@inkrivet/astro/Text.astro";
+import type { PricingProps } from "../cms/blocks/pricing.ts";
+import { lookAttrs } from "../cms/look.ts";
+import { wordsIn } from "../cms/words.ts";
+import Backdrop from "./Backdrop.astro";
+
+interface Props {
+  value: PricingProps;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const dollars = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  trailingZeroDisplay: "stripIfInteger",
+});
+const linesOf = (text: string) => text.split("\n").filter((line) => line.trim());
+---
+
+<section id={value.anchor || undefined} class="ground" {...lookAttrs(value)} {...ctx.blockAttrs()}>
+  <Backdrop value={value} ctx={ctx} />
+  <div class="copy" data-align={value.align}>
+    <Text as="h1" class="display title" data-title-size={value.titleSize} value={value.title} {...ctx.fieldAttrs("title")} />
+    {value.description && <Text as="p" class="lead" data-description-size={value.descriptionSize} value={value.description} {...ctx.fieldAttrs("description")} />}
+  </div>
+  <ul class="plans" {...ctx.fieldAttrs("plans")}>
+    {
+      value.plans.map((plan, index) => (
+        <li
+          class:list={["plan", { ground: plan.highlight === "yes" }]}
+          data-background={plan.highlight === "yes" ? (value.background === "cobalt" ? "ink" : "cobalt") : undefined}
+        >
+          <h2 {...ctx.fieldAttrs(`plans.${index}.name`)}>{plan.name}</h2>
+          <p class="price">
+            {dollars.format(plan.priceMinor / 100)} <span>{wordsIn(ctx.language).month}</span>
+          </p>
+          {plan.description && <p class="who" {...ctx.fieldAttrs(`plans.${index}.description`)}>{plan.description}</p>}
+          <ul class="includes" {...ctx.fieldAttrs(`plans.${index}.includes`)}>
+            {linesOf(plan.includes).map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+          <a class="button" href={plan.ctaHref} {...ctx.fieldAttrs(`plans.${index}.ctaLabel`)}>
+            {plan.ctaLabel}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    --gap-above: clamp(3rem, 7vw, 6rem);
+    padding: var(--space-above) var(--edge) var(--space-below);
+  }
+  .copy {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .copy .title {
+    max-width: 16ch;
+  }
+  .copy h1.title {
+    font-size: calc(clamp(2.5rem, 7vw, 6.5rem) * (1 + (var(--zoom) - 1) / 2));
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    border: 2px solid var(--text);
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(1.5rem, 2.6vw, 2.5rem);
+    /* Between neighbors, whether they are side by side or stacked. */
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .price {
+    margin: 0;
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    font-family: var(--font-display);
+    font-stretch: 122%;
+    font-weight: 750;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .price span {
+    font-size: 1rem;
+    font-family: var(--font-text);
+    font-stretch: 100%;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .who {
+    margin: 0;
+    color: var(--soft);
+  }
+  .includes {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .includes li {
+    display: flex;
+    gap: 0.7rem;
+  }
+  .includes li::before {
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-top: 0.5em;
+    background: var(--mark);
+    content: "";
+  }
+  .plan .button {
+    margin-top: auto;
+    text-align: center;
+  }
+</style>

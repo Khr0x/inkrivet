@@ -1,0 +1,176 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Text from "@inkrivet/astro/Text.astro";
+import { formatDate, plainText } from "@inkrivet/sdk";
+import type { PostsProps } from "../cms/blocks/posts.ts";
+import { lookAttrs } from "../cms/look.ts";
+import { wordsIn } from "../cms/words.ts";
+import Backdrop from "./Backdrop.astro";
+
+interface Props {
+  value: PostsProps;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const Title = typeof value.title !== "string" && value.title.level === 1 ? "h2" : "h3";
+/** What a post without a cover shows: its day, as in a calendar. */
+const COLORS = ["cobalt", "pink", "yellow", "ink"];
+const monthOf = (date: string) =>
+  date && new Intl.DateTimeFormat(ctx.language, { month: "short", timeZone: "UTC" }).format(new Date(date));
+---
+
+<section id={value.anchor || undefined} class="ground" {...lookAttrs(value)} {...ctx.blockAttrs()}>
+  <Backdrop value={value} ctx={ctx} />
+  <div class="copy" data-align={value.align}>
+    <Text as="h2" class="display" data-title-size={value.titleSize} value={value.title} {...ctx.fieldAttrs("title")} />
+    {value.description && <Text as="p" class="lead" data-description-size={value.descriptionSize} value={value.description} {...ctx.fieldAttrs("description")} />}
+  </div>
+  {
+    value.posts.length > 0 && (
+      <ul data-layout={value.layout} {...ctx.fieldAttrs("posts")}>
+        {value.posts.map(({ href, props }, index) => {
+          const cover = props.cover && ctx.media(props.cover);
+          return (
+            <li>
+              {cover ? (
+                <div class="cover" data-focus={props.focus}>
+                  <img src={cover.url} width={cover.width} height={cover.height} alt="" loading="lazy" />
+                </div>
+              ) : (
+                <div class="cover day ground" data-background={COLORS[index % COLORS.length]} aria-hidden="true">
+                  <span>{Number(props.date.slice(8)) || ""}</span>
+                  {monthOf(props.date)}
+                </div>
+              )}
+              <div class="about">
+                <time datetime={props.date}>{formatDate(props.date, ctx.language)}</time>
+                <Title class="name">
+                  <a href={href}>{plainText(props.title)}</a>
+                </Title>
+                <p>{props.summary}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+  {value.posts.length === 0 && <p class="none">{wordsIn(ctx.language).noPosts}</p>}
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding: var(--space-above) var(--edge) var(--space-below);
+  }
+  .copy {
+    display: grid;
+    gap: 1.5rem;
+  }
+  h1.display {
+    font-size: calc(clamp(2.5rem, 7vw, 6.5rem) * (1 + (var(--zoom) - 1) / 2));
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: clamp(2rem, 3.5vw, 3rem) clamp(1rem, 2vw, 1.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+  .cover {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+  .cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+  .day {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 650;
+  }
+  .day span {
+    margin-left: -0.04em;
+    font-size: clamp(6rem, 11vw, 9rem);
+    font-family: var(--font-display);
+    font-stretch: 122%;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 0.75;
+  }
+  .about {
+    display: grid;
+    gap: 0.6rem;
+  }
+  time {
+    color: var(--soft);
+    font-size: 0.9375rem;
+  }
+  .name {
+    margin: 0;
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .name a {
+    text-decoration: none;
+  }
+  /* The whole post leads to it. */
+  .name a::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+  li:hover .name a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+  }
+  .about p,
+  .none {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--soft);
+  }
+  [data-layout="list"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  [data-layout="list"] li {
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  [data-layout="list"] .cover {
+    display: none;
+  }
+  @media (min-width: 50rem) {
+    [data-layout="list"] .about {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: 0.6rem 2rem;
+    }
+    [data-layout="list"] time {
+      grid-row: span 2;
+      padding-top: 0.25rem;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import { siteAround } from "@inkrivet/astro/server";
+import site from "../cms/site.ts";
+import { wordsIn } from "../cms/words.ts";
+import Base from "../layouts/Base.astro";
+
+const { style, language, home } = await siteAround(site, Astro.url.pathname);
+const words = wordsIn(language);
+---
+
+<Base style={style} language={language}>
+  <Fragment slot="head">
+    <title>{words.missing} | Cronda</title>
+    <meta name="robots" content="noindex" />
+  </Fragment>
+  <main class="ground" data-background="cobalt">
+    <h1 class="display">{words.missingTitle}</h1>
+    <p class="lead">{words.moved} <a href={home}>{words.goHome}</a></p>
+  </main>
+</Base>
+
+<style>
+  main {
+    display: grid;
+    align-content: center;
+    gap: 1.5rem;
+    min-height: 100dvh;
+    padding: var(--edge);
+  }
+  h1 {
+    font-size: clamp(2.75rem, 9vw, 8rem);
+  }
+</style>

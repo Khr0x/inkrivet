@@ -1,0 +1,99 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Text from "@inkrivet/astro/Text.astro";
+import type { FeaturesProps } from "../cms/blocks/features.ts";
+import { lookAttrs } from "../cms/look.ts";
+import Backdrop from "./Backdrop.astro";
+import Drawing from "./Drawing.astro";
+
+interface Props {
+  value: FeaturesProps;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const COLORS = ["pink", "ink", "yellow", "cobalt"];
+const colorOf = (index: number) => (value.tiles === "color" ? COLORS[index % COLORS.length] : undefined);
+---
+
+<section id={value.anchor || undefined} class="ground" {...lookAttrs(value)} {...ctx.blockAttrs()}>
+  <Backdrop value={value} ctx={ctx} />
+  <div class="copy" data-align={value.align}>
+    <Text as="h2" class="display" data-title-size={value.titleSize} value={value.title} {...ctx.fieldAttrs("title")} />
+  </div>
+  <ul {...ctx.fieldAttrs("items")}>
+    {
+      value.items.map(({ title, description, drawing }, index) => (
+        <li class={colorOf(index) ? "ground" : "plain"} data-background={colorOf(index)}>
+          <Drawing name={drawing} />
+          <div>
+            <h3 {...ctx.fieldAttrs(`items.${index}.title`)}>{title}</h3>
+            {description && <p {...ctx.fieldAttrs(`items.${index}.description`)}>{description}</p>}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding: var(--space-above) var(--edge) var(--space-below);
+  }
+  .copy {
+    display: grid;
+  }
+  .copy > :global(.display) {
+    max-width: 18ch;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(0.5rem, 1vw, 0.875rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Wide, narrow, narrow, wide. The last one takes what is left. */
+  li {
+    display: grid;
+    grid-column: span 7;
+    align-content: space-between;
+    gap: 3rem;
+    min-height: clamp(17rem, 27vw, 24rem);
+    padding: clamp(1.5rem, 2.6vw, 2.5rem);
+  }
+  li:nth-child(4n + 2),
+  li:nth-child(4n + 3) {
+    grid-column: span 5;
+  }
+  li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .plain {
+    border: 2px solid var(--rule);
+  }
+  h3 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-family: var(--font-display);
+    font-stretch: 115%;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  p {
+    margin: 0;
+    max-width: 30rem;
+    color: var(--soft);
+  }
+  @media (max-width: 50rem) {
+    li:nth-child(n) {
+      grid-column: 1 / -1;
+      min-height: 15rem;
+    }
+  }
+</style>

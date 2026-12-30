@@ -1,0 +1,173 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import type { HeroProps } from "../cms/blocks/hero.ts";
+import { wordsIn } from "../cms/words.ts";
+
+interface Props {
+  ctx: RenderContext;
+  jobs: HeroProps["jobs"];
+  moving: boolean;
+}
+
+/**
+ * Jobs over time. Each block is a run: it fills up on reaching the "now" line. Drawn only with
+ * CSS, so it also moves in the preview of the panel, which allows no scripts.
+ */
+const { ctx, jobs, moving } = Astro.props;
+const words = wordsIn(ctx.language);
+/** Distance between runs. All of them fit a whole number of times in `--loop`. */
+const STEP = { minute: 24, quarter: 48, hour: 120, day: 240 };
+---
+
+<div class:list={["board", { moving }]}>
+  <ul>
+    {
+      jobs.map(({ name, every, health }, index) => (
+        <li style={`--step: ${STEP[every]}px; --shift: ${(index * 37) % STEP[every]}px`}>
+          <span class="job">
+            <span class="title" {...ctx.fieldAttrs(`jobs.${index}.name`)}>
+              {name}
+            </span>
+            <span class="every">{words.every[every]}</span>
+          </span>
+          <span class="lane" aria-hidden="true">
+            <span class="runs next" />
+            <span class="past">
+              <span class:list={["runs", "done", { retried: health === "retried" }]} />
+            </span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="now" aria-hidden="true"><span>{words.now}</span></div>
+</div>
+
+<style>
+  .board {
+    --loop: 480px;
+    --names: clamp(13rem, 24vw, 21rem);
+    /* Part of the lane that is in the past. */
+    --now: 64%;
+    position: relative;
+    padding-top: 2rem;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: var(--names) 1fr;
+    align-items: center;
+    border-top: 1px solid var(--rule);
+  }
+  li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .job {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+    padding: 0.5rem 1rem 0.5rem var(--edge);
+    line-height: 1.3;
+  }
+  .title {
+    font-weight: 650;
+  }
+  .every {
+    color: var(--soft);
+    font-size: 0.875rem;
+  }
+  .lane {
+    position: relative;
+    height: clamp(3rem, 5vw, 4.25rem);
+    overflow: hidden;
+  }
+  .past {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--now);
+    overflow: hidden;
+    background: var(--ground);
+  }
+  .runs {
+    --long: calc(var(--step) * 0.62);
+    --blocks: repeating-linear-gradient(90deg, var(--fill) 0 var(--long), transparent var(--long) var(--step));
+    position: absolute;
+    top: 22%;
+    bottom: 22%;
+    left: calc(var(--shift) - var(--step));
+    width: calc(100vw + var(--loop) + var(--step));
+    background: var(--blocks);
+  }
+  .moving .runs {
+    animation: pass 26s linear infinite;
+    will-change: transform;
+  }
+  .next {
+    --fill: color-mix(in srgb, var(--text) 24%, var(--ground));
+  }
+  .done {
+    --fill: var(--mark);
+  }
+  /* One run of every loop, exactly over one of the others. */
+  .retried {
+    --at: calc(var(--loop) - var(--step));
+    background:
+      linear-gradient(
+          90deg,
+          transparent var(--at),
+          var(--alert) var(--at) calc(var(--at) + var(--long)),
+          transparent calc(var(--at) + var(--long))
+        )
+        0 0 / var(--loop) 100%,
+      var(--blocks);
+  }
+  .now {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--names) + (100% - var(--names)) * 0.64);
+    border-left: 2px solid var(--text);
+    pointer-events: none;
+  }
+  .now span {
+    position: absolute;
+    top: 0;
+    left: -2px;
+    padding: 0.1rem 0.5rem;
+    background: var(--text);
+    color: var(--ground);
+    font-size: 0.8125rem;
+    font-weight: 650;
+  }
+  @keyframes pass {
+    to {
+      transform: translateX(calc(var(--loop) * -1));
+    }
+  }
+  @media (max-width: 44rem) {
+    .board {
+      --names: 0px;
+    }
+    li {
+      grid-template-columns: 1fr;
+    }
+    .job {
+      padding: 0.6rem var(--edge) 0;
+    }
+    .title {
+      position: relative;
+      z-index: 1;
+    }
+    .now {
+      z-index: 0;
+    }
+    .lane {
+      height: 2.75rem;
+    }
+  }
+</style>

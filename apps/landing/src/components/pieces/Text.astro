@@ -1,0 +1,41 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Words from "@inkrivet/astro/Text.astro";
+import type { PieceProps } from "../../cms/pieces.ts";
+
+interface Props {
+  value: PieceProps<"text">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+---
+
+<Words
+  as="p"
+  data-size={value.size}
+  data-color={value.color}
+  data-align={value.align}
+  value={value.text}
+  {...ctx.fieldAttrs("text")}
+/>
+
+<style>
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  [data-size="large"] {
+    font-size: clamp(1.1875rem, 1.6vw, 1.4rem);
+  }
+  [data-size="huge"] {
+    font-size: clamp(1.3rem, 2.1vw, 1.85rem);
+    line-height: 1.4;
+  }
+  [data-size="small"] {
+    font-size: 0.9375rem;
+  }
+  [data-color="soft"] {
+    color: var(--soft);
+  }
+</style>

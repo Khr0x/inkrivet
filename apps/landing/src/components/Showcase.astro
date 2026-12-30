@@ -1,0 +1,90 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Text from "@inkrivet/astro/Text.astro";
+import type { ShowcaseProps } from "../cms/blocks/showcase.ts";
+import { lookAttrs } from "../cms/look.ts";
+import Backdrop from "./Backdrop.astro";
+
+interface Props {
+  value: ShowcaseProps;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const image = ctx.media(value.imageId);
+---
+
+<section
+  id={value.anchor || undefined}
+  class="ground"
+  data-side={value.side}
+  {...lookAttrs(value)}
+  {...ctx.blockAttrs()}
+>
+  <Backdrop value={value} ctx={ctx} />
+  <div class="copy" data-align={value.align}>
+    <Text as="h2" class="display" data-title-size={value.titleSize} value={value.title} {...ctx.fieldAttrs("title")} />
+    {value.description && <Text as="p" class="lead" data-description-size={value.descriptionSize} value={value.description} {...ctx.fieldAttrs("description")} />}
+    {value.linkLabel && value.linkHref && <p class="action"><a class="button" href={value.linkHref} {...ctx.fieldAttrs("linkLabel")}>{value.linkLabel}</a></p>}
+  </div>
+  <div class="image" data-shape={value.shape} data-focus={value.focus} data-corners={value.corners}>
+    <img
+      src={image.url}
+      width={image.width}
+      height={image.height}
+      alt={value.imageAlt}
+      loading="lazy"
+      {...ctx.fieldAttrs("imageId")}
+    />
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    /* The image reaches the edge of the window. */
+    padding: var(--space-above) 0 var(--space-below) var(--edge);
+  }
+  .copy {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .action {
+    margin: 0.5rem 0 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Without the ones at the edge of the window. */
+    border-radius: var(--round) 0 0 var(--round);
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+  [data-side="left"] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    padding: var(--space-above) var(--edge) var(--space-below) 0;
+  }
+  [data-side="left"] .image {
+    order: -1;
+  }
+  [data-side="left"] img {
+    border-radius: 0 var(--round) var(--round) 0;
+  }
+  @media (max-width: 56rem) {
+    section,
+    [data-side="left"] {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--space-above) var(--edge) var(--space-below);
+    }
+    [data-side="left"] .image {
+      order: 0;
+    }
+    section img {
+      border-radius: var(--round);
+    }
+  }
+</style>
