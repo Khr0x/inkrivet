@@ -1,0 +1,20 @@
+[package]
+name = "inkrivet-sqlite"
+description = "InkRivet repositories on SQLite for the native server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+inkrivet-application.workspace = true
+inkrivet-core.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true
