@@ -1,0 +1,13 @@
+{
+  "name": "@inkrivet/editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "check": "tsc -p .", "test": "node --test test/*.test.ts" },
+  "dependencies": {
+    "@inkrivet/client": "workspace:*",
+    "@inkrivet/sdk": "workspace:*",
+    "zustand": "5.1.1"
+  }
+}
