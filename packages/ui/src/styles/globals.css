@@ -1,0 +1,107 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "@fontsource-variable/geist/wght.css";
+@source "../";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * InkRivet 20C Carbon. The attribute goes on <html>, so dialogs and menus, which are drawn
+ * at the end of the page, share the theme. Orange is reserved for publishing and for what is
+ * selected, on the canvas and in the panel (`bg-selected shadow-selected`). The open page and
+ * what is under the pointer are gray (`accent`), so they are never confused with it.
+ */
+[data-inkrivet-studio] {
+  --ir-graphite: #161618;
+  --ir-gray: #67676f;
+  --ir-orange: #ff500b;
+  --ir-peach: #ffe4d5;
+  --ir-porcelain: #fafaf8;
+
+  --radius: 0.5rem;
+  --selected: #ffe8dc;
+  /* Darker than the brand orange: 4.5:1 on its background. */
+  --selected-foreground: #bf3a04;
+  --background: var(--ir-porcelain);
+  --foreground: var(--ir-graphite);
+  --card: #ffffff;
+  --card-foreground: var(--ir-graphite);
+  --popover: #ffffff;
+  --popover-foreground: var(--ir-graphite);
+  --primary: var(--ir-orange);
+  --primary-foreground: var(--ir-graphite);
+  --secondary: #ecece8;
+  --secondary-foreground: var(--ir-graphite);
+  --muted: #f0f0ec;
+  --muted-foreground: var(--ir-gray);
+  --accent: #efefeb;
+  --accent-foreground: var(--ir-graphite);
+  --destructive: #a81c0c;
+  --border: #deded9;
+  /* 3:1 on white: the border is what identifies a field. */
+  --input: #8b8b91;
+  --ring: var(--ir-graphite);
+  --sidebar: var(--ir-porcelain);
+  --sidebar-foreground: var(--ir-graphite);
+  --sidebar-primary: var(--ir-graphite);
+  --sidebar-primary-foreground: var(--ir-porcelain);
+  --sidebar-accent: #ebebe8;
+  --sidebar-accent-foreground: var(--ir-graphite);
+  --sidebar-border: #deded9;
+  --sidebar-ring: var(--ir-graphite);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --shadow-selected: inset 0 0 0 1px rgb(255 80 11 / 0.1);
+  --color-selected: var(--selected);
+  --color-selected-foreground: var(--selected-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
