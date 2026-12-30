@@ -1,0 +1,93 @@
+---
+import type { PublicPage } from "@inkrivet/astro";
+import Languages from "@inkrivet/astro/Languages.astro";
+import Seo from "@inkrivet/astro/Seo.astro";
+import { styleAttrs } from "@inkrivet/astro/registry";
+import { wordsIn } from "../cms/words.ts";
+import Base from "./Base.astro";
+
+interface Props {
+  page: PublicPage;
+}
+
+const { page } = Astro.props;
+const words = wordsIn(page.language);
+---
+
+<Base style={page.style} language={page.language}>
+  <Seo page={page} slot="head" />
+  <header {...styleAttrs(page.style, "header")}>
+    <a class="name" href={page.home}>{page.name}</a>
+    <nav aria-label={words.menu}>
+      {
+        page.navigation.map(({ label, href }) => (
+          <a href={href} aria-current={href === page.path ? "page" : undefined}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <Languages page={page} class="languages" />
+  </header>
+  <main><slot /></main>
+  <footer {...styleAttrs(page.style, "footer")}>{page.footer}</footer>
+</Base>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding: calc(1.25rem * var(--space)) var(--edge);
+  }
+  header[data-layout="center"] {
+    flex-direction: column;
+    align-items: center;
+  }
+  .name {
+    font: 500 1.5rem/1 var(--display);
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+  nav a {
+    padding-block: 0.4rem;
+    text-decoration: none;
+  }
+  nav a[aria-current],
+  nav a:hover {
+    text-decoration: underline;
+  }
+  .languages {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9375em;
+  }
+  .languages :global(a) {
+    padding-block: 0.4rem;
+    text-decoration: none;
+  }
+  .languages :global(a:hover) {
+    text-decoration: underline;
+  }
+  .languages :global(a[aria-current]) {
+    font-weight: 700;
+  }
+  footer {
+    padding: calc(2.5rem * var(--space)) var(--edge);
+    color: var(--soft);
+    /* Editors may write several lines. */
+    white-space: pre-line;
+  }
+  footer[data-layout="center"] {
+    text-align: center;
+  }
+  footer[data-layout="right"] {
+    text-align: right;
+  }
+</style>

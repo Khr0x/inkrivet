@@ -1,0 +1,28 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import type { PieceProps } from "../../cms/blocks/columns.ts";
+
+interface Props {
+  value: PieceProps<"button">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+---
+
+<a href={value.href} {...ctx.fieldAttrs("label")}>{value.label}</a>
+
+<style>
+  a {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    background: var(--action);
+    color: #fff;
+    border-radius: var(--corner);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a:hover {
+    background: var(--action-dark);
+  }
+</style>

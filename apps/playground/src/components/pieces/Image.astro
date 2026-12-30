@@ -1,0 +1,30 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import type { PieceProps } from "../../cms/blocks/columns.ts";
+
+interface Props {
+  value: PieceProps<"image">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const image = ctx.media(value.imageId);
+---
+
+<img
+  src={image.url}
+  width={image.width}
+  height={image.height}
+  alt={value.alt}
+  loading="lazy"
+  {...ctx.fieldAttrs("imageId")}
+/>
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.25rem;
+  }
+</style>

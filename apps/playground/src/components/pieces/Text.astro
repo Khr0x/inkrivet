@@ -1,0 +1,25 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Words from "@inkrivet/astro/Text.astro";
+import type { PieceProps } from "../../cms/blocks/columns.ts";
+
+interface Props {
+  value: PieceProps<"text">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+---
+
+<Words as="p" class="text" data-size={value.size} value={value.text} {...ctx.fieldAttrs("text")} />
+
+<style>
+  .text {
+    margin: 0;
+    max-width: 40rem;
+    font-size: calc(1.0625rem * var(--zoom));
+  }
+  .text :global([data-tone="accent"]) {
+    color: var(--action);
+  }
+</style>

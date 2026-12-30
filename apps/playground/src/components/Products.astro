@@ -1,0 +1,71 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Text from "@inkrivet/astro/Text.astro";
+import type { ProductsProps } from "../cms/blocks/products.ts";
+
+interface Props {
+  value: ProductsProps;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const price = (minor: number, currency: string) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency, currencyDisplay: "narrowSymbol" }).format(minor / 100);
+---
+
+<section
+  id={value.anchor || undefined}
+  data-background={value.background}
+  data-spacing={value.spacing}
+  {...ctx.blockAttrs()}
+>
+  <Text as="h2" class="title" data-title-size={value.titleSize} value={value.title} {...ctx.fieldAttrs("title")} />
+  <ul>
+    {
+      value.items.map((item, index) => (
+        <li>
+          <span class="name" {...ctx.fieldAttrs(`items.${index}.name`)}>
+            {item.name}
+          </span>
+          <span class="price">{price(item.priceMinor, item.currency)}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem 4rem;
+    padding: calc(clamp(3rem, 8vw, 6rem) * var(--space)) var(--edge);
+  }
+  .title {
+    margin: 0;
+    font: 500 calc(clamp(1.9rem, 4vw, 2.75rem) * var(--zoom)) / 1.1 var(--display);
+  }
+  h3.title {
+    font-size: calc(1.5rem * var(--zoom));
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--dark) 25%, transparent);
+  }
+  .name {
+    font: 500 1.375rem/1.3 var(--display);
+  }
+  .price {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>

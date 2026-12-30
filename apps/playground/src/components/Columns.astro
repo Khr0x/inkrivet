@@ -1,0 +1,32 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Columns from "@inkrivet/astro/Columns.astro";
+import type { ColumnsProps } from "../cms/blocks/columns.ts";
+import Button from "./pieces/Button.astro";
+import Heading from "./pieces/Heading.astro";
+import Image from "./pieces/Image.astro";
+import Text from "./pieces/Text.astro";
+import Video from "./pieces/Video.astro";
+
+interface Props {
+  value: ColumnsProps;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const pieces = { heading: Heading, text: Text, image: Image, button: Button, video: Video };
+---
+
+<section
+  data-background={value.background}
+  data-spacing={value.spacing}
+  {...ctx.blockAttrs()}
+>
+  <Columns ctx={ctx} value={value.columns} pieces={pieces} />
+</section>
+
+<style>
+  section {
+    padding: calc(clamp(3rem, 8vw, 6rem) * var(--space)) var(--edge);
+  }
+</style>

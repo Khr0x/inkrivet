@@ -1,0 +1,44 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Player from "@inkrivet/astro/Video.astro";
+import type { PieceProps } from "../../cms/blocks/columns.ts";
+
+interface Props {
+  value: PieceProps<"video">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+const cover = value.imageId && ctx.media(value.imageId);
+---
+
+<Player class="video" ctx={ctx} url={value.url} title={value.title} {...ctx.fieldAttrs("url")}>
+  {cover && <img src={cover.url} width={cover.width} height={cover.height} alt="" loading="lazy" />}
+  <span class="play"><span aria-hidden="true">▶</span> {value.title || "Video"}</span>
+</Player>
+
+<style>
+  .video {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--dark);
+    border-radius: 0.25rem;
+  }
+  img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .play {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.6rem 1.1rem;
+    background: var(--action);
+    border-radius: var(--corner);
+    color: #fff;
+    font-weight: 600;
+  }
+</style>
