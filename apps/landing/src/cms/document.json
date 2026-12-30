@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 1,
+  "theme": "cronda",
+  "languages": [
+    { "code": "en", "label": "English" },
+    { "code": "es", "label": "Español", "visible": true }
+  ],
+  "globals": {
+    "name": "Cronda",
+    "navigation": [
+      {
+        "pageId": "pg_home",
+        "label": "Product",
+        "translations": {
+          "es": "Producto"
+        }
+      },
+      {
+        "pageId": "pg_pricing",
+        "label": "Pricing",
+        "translations": {
+          "es": "Precios"
+        }
+      },
+      {
+        "pageId": "pg_blog",
+        "label": "Blog",
+        "translations": {
+          "es": "Blog"
+        }
+      }
+    ],
+    "footer": "Scheduled jobs, on time.\nCronda is an invented product: this is the example site of InkRivet.",
+    "translations": {
+      "es": {
+        "footer": "Tareas programadas, a tiempo.\nCronda es un producto inventado: este es el sitio de ejemplo de InkRivet."
+      }
+    }
+  },
+  "pages": [
+    {
+      "id": "pg_home",
+      "path": "/",
+      "layout": "default",
+      "seo": {
+        "title": "Cronda | Scheduled jobs that show up on time",
+        "description": "Cronda runs your scheduled jobs, retries the ones that fail and tells you when one needs you.",
+        "index": true
+      },
+      "translations": {
+        "es": {
+          "title": "Cronda | Tareas programadas que llegan a tiempo",
+          "description": "Cronda ejecuta tus tareas programadas, reintenta las que fallan y te avisa cuando una te necesita."
+        }
+      },
+      "blocks": [
+        {
+          "id": "blk_hero",
+          "type": "hero",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "title": "Jobs that show up on time",
+            "description": "Cronda runs your scheduled jobs, retries the ones that fail and tells you when one needs you.",
+            "ctaLabel": "Run your first job",
+            "ctaHref": "#start",
+            "moreLabel": "See pricing",
+            "moreHref": "/pricing",
+            "jobs": [
+              {
+                "name": "Sync inventory",
+                "every": "minute",
+                "health": "fine",
+                "@es": {
+                  "name": "Sincronizar inventario"
+                }
+              },
+              {
+                "name": "Charge renewals",
+                "every": "hour",
+                "health": "retried",
+                "@es": {
+                  "name": "Cobrar renovaciones"
+                }
+              },
+              {
+                "name": "Refresh search",
+                "every": "quarter",
+                "health": "fine",
+                "@es": {
+                  "name": "Actualizar búsqueda"
+                }
+              },
+              {
+                "name": "Back up database",
+                "every": "day",
+                "health": "fine",
+                "@es": {
+                  "name": "Respaldar base de datos"
+                }
+              },
+              {
+                "name": "Send reminders",
+                "every": "quarter",
+                "health": "retried",
+                "@es": {
+                  "name": "Enviar recordatorios"
+                }
+              }
+            ],
+            "caption": "Every block is a run. The brightest ones failed, tried again and made it.",
+            "background": "cobalt",
+            "motion": "moving",
+            "@es": {
+              "title": "Tareas que llegan a tiempo",
+              "description": "Cronda ejecuta tus tareas programadas, reintenta las que fallan y te avisa cuando una te necesita.",
+              "ctaLabel": "Ejecuta tu primera tarea",
+              "moreLabel": "Ver precios",
+              "caption": "Cada bloque es una ejecución. Las más brillantes fallaron, lo intentaron de nuevo y lo lograron."
+            }
+          }
+        },
+        {
+          "id": "blk_features",
+          "type": "features",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "anchor": "features",
+            "title": "What you can stop checking by hand",
+            "items": [
+              {
+                "title": "Retries that wait their turn",
+                "description": "A failed run tries again after 10 seconds, then a minute, then ten. You decide when to give up.",
+                "drawing": "retry",
+                "@es": {
+                  "title": "Reintentos que esperan su turno",
+                  "description": "Una ejecución fallida se repite a los 10 segundos, luego al minuto y luego a los diez. Tú decides cuándo rendirse."
+                }
+              },
+              {
+                "title": "Never two at once",
+                "description": "If a run is still going when the next one is due, it waits, or it is skipped.",
+                "drawing": "queue",
+                "@es": {
+                  "title": "Nunca dos a la vez",
+                  "description": "Si una ejecución sigue en curso cuando toca la siguiente, esta espera o se omite."
+                }
+              },
+              {
+                "title": "One alert, when it matters",
+                "description": "You hear from us when the last retry fails, not at the first hiccup.",
+                "drawing": "alert",
+                "@es": {
+                  "title": "Una alerta, cuando importa",
+                  "description": "Te avisamos cuando falla el último reintento, no al primer tropiezo."
+                }
+              },
+              {
+                "title": "Every line of every run",
+                "description": "Search what your jobs printed, for as long as your plan keeps it. No server to log into.",
+                "drawing": "logs",
+                "@es": {
+                  "title": "Cada línea de cada ejecución",
+                  "description": "Busca lo que imprimieron tus tareas mientras tu plan lo conserve. Sin entrar a ningún servidor."
+                }
+              }
+            ],
+            "background": "mist",
+            "tiles": "color",
+            "@es": {
+              "title": "Lo que ya no tienes que revisar a mano"
+            }
+          }
+        },
+        {
+          "id": "blk_run",
+          "type": "showcase",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "anchor": "runs",
+            "title": "Open a run and see what happened",
+            "description": "When it started, what it printed and which attempt made it. Run it again from the same page, with the same input.",
+            "linkLabel": "Run your first job",
+            "linkHref": "#start",
+            "imageId": "img_run",
+            "imageAlt": "A run of the job Charge renewals: the first attempt timed out and the second one finished in 41 seconds",
+            "background": "ink",
+            "side": "right",
+            "@es": {
+              "title": "Abre una ejecución y mira qué pasó",
+              "description": "Cuándo empezó, qué imprimió y qué intento lo logró. Ejecútala de nuevo desde la misma página, con los mismos datos.",
+              "linkLabel": "Ejecuta tu primera tarea",
+              "imageAlt": "Una ejecución de la tarea Charge renewals: el primer intento agotó su tiempo y el segundo terminó en 41 segundos"
+            }
+          }
+        },
+        {
+          "id": "blk_start",
+          "type": "contact",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "anchor": "start",
+            "title": "Tell us what breaks at 3 a.m.",
+            "description": "We will write back with a schedule for it, ready to run on your account.",
+            "questions": [
+              {
+                "id": "q_email",
+                "kind": "email",
+                "label": "Work email",
+                "required": true,
+                "options": [],
+                "@es": {
+                  "label": "Correo del trabajo"
+                }
+              },
+              {
+                "id": "q_jobs",
+                "kind": "choice",
+                "label": "Jobs you run today",
+                "required": false,
+                "options": [
+                  "None yet",
+                  "Up to 20",
+                  "Up to 200",
+                  "More than 200"
+                ],
+                "@es": {
+                  "label": "Tareas que ejecutas hoy",
+                  "options": {
+                    "None yet": "Ninguna todavía",
+                    "Up to 20": "Hasta 20",
+                    "Up to 200": "Hasta 200",
+                    "More than 200": "Más de 200"
+                  }
+                }
+              },
+              {
+                "id": "q_what",
+                "kind": "message",
+                "label": "What do you want to run?",
+                "required": true,
+                "options": [],
+                "@es": {
+                  "label": "¿Qué quieres ejecutar?"
+                }
+              }
+            ],
+            "submitLabel": "Send",
+            "sentMessage": "Got it. We will write to you soon.",
+            "privacy": "We only use your email to answer you.",
+            "background": "pink",
+            "@es": {
+              "title": "Cuéntanos qué se rompe a las 3 a. m.",
+              "description": "Te responderemos con un horario para ello, listo para ejecutarse en tu cuenta.",
+              "submitLabel": "Enviar",
+              "sentMessage": "Recibido. Te escribiremos pronto.",
+              "privacy": "Solo usamos tu correo para responderte."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pg_pricing",
+      "path": "/pricing",
+      "layout": "default",
+      "seo": {
+        "title": "Pricing | Cronda",
+        "description": "Start for free and pay when your team depends on it.",
+        "index": true
+      },
+      "translations": {
+        "es": {
+          "title": "Precios | Cronda",
+          "description": "Empieza gratis y paga cuando tu equipo dependa de ello."
+        }
+      },
+      "blocks": [
+        {
+          "id": "blk_plans",
+          "type": "pricing",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "anchor": "",
+            "title": "Pay for jobs, not for servers",
+            "description": "Start for free. Move up when your team depends on it.",
+            "plans": [
+              {
+                "name": "Solo",
+                "priceMinor": 0,
+                "description": "For your own projects",
+                "includes": "10 jobs\n5,000 runs a month\nLogs for 7 days",
+                "ctaLabel": "Start for free",
+                "ctaHref": "#start",
+                "highlight": "no",
+                "@es": {
+                  "name": "Individual",
+                  "description": "Para tus propios proyectos",
+                  "includes": "10 tareas\n5,000 ejecuciones al mes\nRegistros por 7 días",
+                  "ctaLabel": "Empieza gratis"
+                }
+              },
+              {
+                "name": "Team",
+                "priceMinor": 2900,
+                "description": "For products with customers",
+                "includes": "200 jobs\n500,000 runs a month\nLogs for 30 days\nAlerts by email and chat",
+                "ctaLabel": "Choose Team",
+                "ctaHref": "#start",
+                "highlight": "yes",
+                "@es": {
+                  "name": "Equipo",
+                  "description": "Para productos con clientes",
+                  "includes": "200 tareas\n500,000 ejecuciones al mes\nRegistros por 30 días\nAlertas por correo y chat",
+                  "ctaLabel": "Elegir Equipo"
+                }
+              },
+              {
+                "name": "Company",
+                "priceMinor": 19000,
+                "description": "For many teams at once",
+                "includes": "Unlimited jobs\n5 million runs a month\nLogs for a year\nSingle sign-on",
+                "ctaLabel": "Talk to us",
+                "ctaHref": "#start",
+                "highlight": "no",
+                "@es": {
+                  "name": "Empresa",
+                  "description": "Para muchos equipos a la vez",
+                  "includes": "Tareas ilimitadas\n5 millones de ejecuciones al mes\nRegistros por un año\nInicio de sesión único",
+                  "ctaLabel": "Habla con nosotros"
+                }
+              }
+            ],
+            "background": "mist",
+            "@es": {
+              "title": "Paga por tareas, no por servidores",
+              "description": "Empieza gratis. Sube de plan cuando tu equipo dependa de ello."
+            }
+          }
+        },
+        {
+          "id": "blk_ask",
+          "type": "contact",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "anchor": "start",
+            "title": "Start today",
+            "description": "Tell us which plan fits and we will set up your account.",
+            "questions": [
+              {
+                "id": "q_email",
+                "kind": "email",
+                "label": "Work email",
+                "required": true,
+                "options": [],
+                "@es": {
+                  "label": "Correo del trabajo"
+                }
+              },
+              {
+                "id": "q_plan",
+                "kind": "choice",
+                "label": "Plan",
+                "required": true,
+                "options": [
+                  "Solo",
+                  "Team",
+                  "Company"
+                ],
+                "@es": {
+                  "label": "Plan",
+                  "options": {
+                    "Solo": "Individual",
+                    "Team": "Equipo",
+                    "Company": "Empresa"
+                  }
+                }
+              }
+            ],
+            "submitLabel": "Send",
+            "sentMessage": "Got it. We will write to you soon.",
+            "privacy": "We only use your email to answer you.",
+            "background": "yellow",
+            "@es": {
+              "title": "Empieza hoy",
+              "description": "Dinos qué plan te sirve y preparamos tu cuenta.",
+              "submitLabel": "Enviar",
+              "sentMessage": "Recibido. Te escribiremos pronto.",
+              "privacy": "Solo usamos tu correo para responderte."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pg_blog",
+      "path": "/blog",
+      "layout": "default",
+      "seo": {
+        "title": "Blog | Cronda",
+        "description": "What we learn from jobs that run while nobody is looking.",
+        "index": true
+      },
+      "translations": {
+        "es": {
+          "title": "Blog | Cronda",
+          "description": "Lo que aprendemos de las tareas que se ejecutan cuando nadie mira."
+        }
+      },
+      "blocks": [
+        {
+          "id": "blk_posts",
+          "type": "posts",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "anchor": "",
+            "title": {
+              "level": 1,
+              "runs": [
+                {
+                  "text": "Notes from the night shift"
+                }
+              ]
+            },
+            "description": "What we learn from jobs that run while nobody is looking.",
+            "@es": {
+              "title": "Notas del turno de noche",
+              "description": "Lo que aprendemos de las tareas que se ejecutan cuando nadie mira."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pg_silent",
+      "path": "/blog/jobs-fail-in-silence",
+      "layout": "default",
+      "collection": "blog",
+      "seo": {
+        "title": "",
+        "description": "",
+        "index": true
+      },
+      "blocks": [
+        {
+          "id": "blk_silent",
+          "type": "post",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "title": "Jobs fail in silence",
+            "summary": "A job that stops running leaves no error behind. The only way to notice is to expect it.",
+            "date": "2026-09-08",
+            "author": "Inés Robles",
+            "cover": "img_run",
+            "focus": "left",
+            "coverAlt": "A run in Cronda, with its steps and how long each one took",
+            "@es": {
+              "author": "Inés Robles",
+              "title": "Las tareas fallan en silencio",
+              "summary": "Una tarea que deja de ejecutarse no deja ningún error. La única forma de notarlo es esperarla.",
+              "coverAlt": "Una ejecución en Cronda, con sus pasos y lo que tardó cada uno"
+            }
+          }
+        },
+        {
+          "id": "blk_silent_body",
+          "type": "columns",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "columns": [
+              {
+                "id": "col_silent",
+                "span": 12,
+                "pieces": [
+                  {
+                    "id": "pc_silent_0",
+                    "type": "text",
+                    "visible": true,
+                    "props": {
+                      "text": "When a page breaks, somebody complains. When a nightly job stops running, nothing happens, and that is the problem: there is no error, no log and nobody waiting for it.",
+                      "@es": {
+                        "text": "Cuando una página se rompe, alguien se queja. Cuando una tarea nocturna deja de ejecutarse no pasa nada, y ese es el problema: no hay error, ni registro, ni nadie esperándola."
+                      }
+                    }
+                  },
+                  {
+                    "id": "pc_silent_1",
+                    "type": "heading",
+                    "visible": true,
+                    "props": {
+                      "text": "Watch for what is missing",
+                      "size": "small",
+                      "@es": {
+                        "text": "Vigila lo que falta"
+                      }
+                    }
+                  },
+                  {
+                    "id": "pc_silent_2",
+                    "type": "text",
+                    "visible": true,
+                    "props": {
+                      "text": "Alerts on errors only cover the jobs that start. For the rest, turn it around: each job says when it finished, and the alert goes off if that does not arrive on time.",
+                      "@es": {
+                        "text": "Las alertas de errores solo cubren las tareas que empiezan. Para el resto, dale la vuelta: cada tarea avisa cuando terminó, y la alerta salta si ese aviso no llega a tiempo."
+                      }
+                    }
+                  },
+                  {
+                    "id": "pc_silent_3",
+                    "type": "list",
+                    "visible": true,
+                    "props": {
+                      "items": [
+                        {
+                          "text": "How late it can be before it matters",
+                          "@es": {
+                            "text": "Cuánto puede retrasarse sin que importe"
+                          }
+                        },
+                        {
+                          "text": "Who has to know",
+                          "@es": {
+                            "text": "Quién tiene que enterarse"
+                          }
+                        },
+                        {
+                          "text": "What to do if it is run by hand",
+                          "@es": {
+                            "text": "Qué hacer si se ejecuta a mano"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "anchor": "",
+            "width": "narrow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pg_retry",
+      "path": "/blog/a-retry-is-not-a-fix",
+      "layout": "default",
+      "collection": "blog",
+      "seo": {
+        "title": "",
+        "description": "",
+        "index": true
+      },
+      "blocks": [
+        {
+          "id": "blk_retry",
+          "type": "post",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "title": "A retry is not a fix",
+            "summary": "Trying again hides the small failures. Make sure that it does not repeat the charge as well.",
+            "date": "2026-10-20",
+            "author": "Teo Lund",
+            "cover": "",
+            "coverAlt": "",
+            "@es": {
+              "author": "Teo Lund",
+              "title": "Reintentar no es arreglar",
+              "summary": "Volver a intentar esconde los fallos pequeños. Asegúrate de que no repita también el cobro."
+            }
+          }
+        },
+        {
+          "id": "blk_retry_body",
+          "type": "columns",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "columns": [
+              {
+                "id": "col_retry",
+                "span": 12,
+                "pieces": [
+                  {
+                    "id": "pc_retry_0",
+                    "type": "text",
+                    "visible": true,
+                    "props": {
+                      "text": "Most failures go away on their own: a network that blinks, a service that restarts. Trying again a minute later is the right answer to those. The trouble starts when the first attempt did half of the work.",
+                      "@es": {
+                        "text": "La mayoría de los fallos se van solos: una red que parpadea, un servicio que se reinicia. Para esos, volver a intentarlo un minuto después es la respuesta correcta. El problema empieza cuando el primer intento hizo la mitad del trabajo."
+                      }
+                    }
+                  },
+                  {
+                    "id": "pc_retry_1",
+                    "type": "heading",
+                    "visible": true,
+                    "props": {
+                      "text": "Make it safe to run twice",
+                      "size": "small",
+                      "@es": {
+                        "text": "Que se pueda ejecutar dos veces"
+                      }
+                    }
+                  },
+                  {
+                    "id": "pc_retry_2",
+                    "type": "text",
+                    "visible": true,
+                    "props": {
+                      "text": "Give each run an identifier and write it next to what it did. If the second attempt finds it, there is nothing left to do.",
+                      "@es": {
+                        "text": "Dale a cada ejecución un identificador y escríbelo junto a lo que hizo. Si el segundo intento lo encuentra, ya no queda nada por hacer."
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "anchor": "",
+            "width": "narrow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pg_clock",
+      "path": "/blog/the-hour-that-happens-twice",
+      "layout": "default",
+      "collection": "blog",
+      "seo": {
+        "title": "",
+        "description": "",
+        "index": true
+      },
+      "blocks": [
+        {
+          "id": "blk_clock",
+          "type": "post",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "title": "The hour that happens twice",
+            "summary": "When the clocks go back, a job set for 1:30 can run two times. In spring, one set for 2:30 may not run at all.",
+            "date": "2026-11-03",
+            "author": "Inés Robles",
+            "cover": "",
+            "coverAlt": "",
+            "@es": {
+              "author": "Inés Robles",
+              "title": "La hora que ocurre dos veces",
+              "summary": "Cuando se atrasa el reloj, una tarea de la 1:30 puede ejecutarse dos veces. En primavera, una de las 2:30 quizá no se ejecute."
+            }
+          }
+        },
+        {
+          "id": "blk_clock_body",
+          "type": "columns",
+          "version": 1,
+          "visible": true,
+          "props": {
+            "columns": [
+              {
+                "id": "col_clock",
+                "span": 12,
+                "pieces": [
+                  {
+                    "id": "pc_clock_0",
+                    "type": "text",
+                    "visible": true,
+                    "props": {
+                      "text": "In much of the United States, the night the clocks go back has two 1:30s. The night they go forward has no 2:30. A schedule written in local time has to decide what to do with both.",
+                      "@es": {
+                        "text": "En buena parte de Estados Unidos, la noche en que se atrasa el reloj tiene dos 1:30. La noche en que se adelanta no tiene 2:30. Un horario escrito en hora local tiene que decidir qué hacer con ambas."
+                      }
+                    }
+                  },
+                  {
+                    "id": "pc_clock_1",
+                    "type": "heading",
+                    "visible": true,
+                    "props": {
+                      "text": "Two ways out",
+                      "size": "small",
+                      "@es": {
+                        "text": "Dos salidas"
+                      }
+                    }
+                  },
+                  {
+                    "id": "pc_clock_2",
+                    "type": "list",
+                    "visible": true,
+                    "props": {
+                      "items": [
+                        {
+                          "text": "Schedule in UTC, and accept that the local hour moves",
+                          "@es": {
+                            "text": "Programar en UTC, y aceptar que la hora local se mueva"
+                          }
+                        },
+                        {
+                          "text": "Keep the local hour, and stay away from the early morning",
+                          "@es": {
+                            "text": "Conservar la hora local, y alejarse de la madrugada"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "anchor": "",
+            "width": "narrow"
+          }
+        }
+      ]
+    }
+  ],
+  "redirects": []
+}
