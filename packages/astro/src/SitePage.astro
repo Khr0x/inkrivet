@@ -1,0 +1,23 @@
+---
+import type { PublicPage } from "@inkrivet/client";
+import { type Registry, previewContext, publicContext } from "./registry.ts";
+
+interface Props {
+  model: PublicPage;
+  registry: Registry;
+  /** Only for the editor preview. */
+  preview?: boolean;
+}
+
+const { model, registry, preview = false } = Astro.props;
+const Layout = registry.layouts[model.layout]!;
+const blocks = model.blocks.map(({ id, type, props }) => ({
+  Block: registry.blocks[type]!,
+  props,
+  ctx: preview ? previewContext(model, id) : publicContext(model, id),
+}));
+---
+
+<Layout page={model}>
+  {blocks.map(({ Block, props, ctx }) => <Block value={props} ctx={ctx} />)}
+</Layout>

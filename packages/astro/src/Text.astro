@@ -1,0 +1,21 @@
+---
+import { type RichText, plainText, toHtml } from "@inkrivet/sdk/schema";
+
+/**
+ * Text of a `richText` field. `as` is its tag; for a heading, the first of its `levels`.
+ * Other attributes go on the tag. Its styles need a class: the level may change.
+ */
+interface Props {
+  value: RichText;
+  as: string;
+  [attribute: string]: unknown;
+}
+
+const { value, as, ...rest } = Astro.props;
+const level = typeof value === "string" ? undefined : value.level;
+const Tag = level ? `h${level}` : as;
+const lines = plainText(value).includes("\n") && "white-space:pre-line";
+const attributes = lines ? { ...rest, style: [rest.style, lines].filter(Boolean).join(";") } : rest;
+---
+
+<Tag {...attributes} set:html={toHtml(value)} />

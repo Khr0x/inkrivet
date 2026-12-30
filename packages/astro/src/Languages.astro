@@ -1,0 +1,27 @@
+---
+import type { PublicPage } from "@inkrivet/client";
+import { wordsIn } from "./words.ts";
+
+/**
+ * Links to the same page in the other languages, without styles. Nothing if visitors can only
+ * see one. Other attributes go on its `<nav>`.
+ */
+interface Props {
+  page: PublicPage;
+  [attribute: string]: unknown;
+}
+
+const { page, ...attributes } = Astro.props;
+---
+
+{
+  page.languages.length > 1 && (
+    <nav aria-label={wordsIn(page.language).languages} {...attributes}>
+      {page.languages.map(({ code, label, path }) => (
+        <a href={path} hreflang={code} lang={code} aria-current={code === page.language ? "true" : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+  )
+}
