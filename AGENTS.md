@@ -5,7 +5,7 @@ The only exceptions are the example translations and the messages visitors see i
 
 ## Before changing something
 
-- [`README.md`](README.md) has the structure, the commands and what each check covers.
+- [`README.md`](README.md) has the structure and how to start it.
 - [`docs/how-it-works.md`](docs/how-it-works.md) explains every part of the product.
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) has the rules for changes.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) has the rules for changes, and the checks they must pass.
 - The design notes of the project live outside this repository. If `CLAUDE.local.md` exists, it says where.
