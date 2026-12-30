@@ -1,0 +1,10 @@
+{
+  "name": "inkrivet-cms",
+  "main": "../../../crates/worker/build/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "INKRIVET_MANIFEST": ""
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "submissions": [
+    {
+      "id": 7,
+      "sentAt": "2026-12-20T17:40:00Z",
+      "form": "Contact form",
+      "page": "/tastings",
+      "read": false,
+      "answers": [
+        { "label": "Name", "kind": "text", "value": "Eva Luna" },
+        { "label": "Email", "kind": "email", "value": "eva@mail.example" },
+        { "label": "Phone", "kind": "phone", "value": "961 123 4567" }
+      ]
+    }
+  ],
+  "next": null,
+  "unread": 3,
+  "retentionDays": 90
+}

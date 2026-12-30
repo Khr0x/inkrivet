@@ -1,0 +1,13 @@
+{
+  "assets": [
+    {
+      "id": "img_farm",
+      "name": "farm",
+      "url": "/_cms/media/img_farm/1600.jpg",
+      "thumbnailUrl": "/_cms/media/img_farm/512.jpg",
+      "width": 1600,
+      "height": 1000
+    }
+  ],
+  "next": "img_farm"
+}

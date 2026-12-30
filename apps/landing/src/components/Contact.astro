@@ -1,0 +1,124 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Form from "@inkrivet/astro/Form.astro";
+import Text from "@inkrivet/astro/Text.astro";
+import type { ContactProps } from "../cms/blocks/contact.ts";
+import { lookAttrs } from "../cms/look.ts";
+import Backdrop from "./Backdrop.astro";
+
+interface Props {
+  value: ContactProps;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+---
+
+<section id={value.anchor || undefined} class="ground" {...lookAttrs(value)} {...ctx.blockAttrs()}>
+  <Backdrop value={value} ctx={ctx} />
+  <div class="copy" data-align={value.align}>
+    <Text as="h2" class="display" data-title-size={value.titleSize} value={value.title} {...ctx.fieldAttrs("title")} />
+    {value.description && <Text as="p" class="lead" data-description-size={value.descriptionSize} value={value.description} {...ctx.fieldAttrs("description")} />}
+  </div>
+  <div class="form" {...ctx.fieldAttrs("questions")}>
+    <Form
+      ctx={ctx}
+      questions={value.questions}
+      submit={value.submitLabel}
+      sent={value.sentMessage}
+      submitField="submitLabel"
+    >
+      {value.privacy && <p class="privacy" {...ctx.fieldAttrs("privacy")}>{value.privacy}</p>}
+    </Form>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    padding: var(--space-above) var(--edge) var(--space-below);
+  }
+  .copy {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+  }
+  .privacy {
+    margin: 0;
+    color: var(--soft);
+    font-size: 0.9375rem;
+    white-space: pre-line;
+  }
+  .form :global(form:not([hidden])) {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .form :global(label) {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 650;
+  }
+  .form :global(small) {
+    color: var(--soft);
+    font-weight: 400;
+  }
+  .form :global(:is(input, textarea, select)) {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--dark);
+    /* A long text does not fit in a pill. */
+    border-radius: min(var(--corner), 0.75rem);
+    background: #fff;
+    color: var(--dark);
+    font: inherit;
+  }
+  .form :global(select) {
+    padding-right: 3rem;
+    appearance: none;
+    background: #fff
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%230a0f33' stroke-width='2'/%3E%3C/svg%3E")
+      right 1rem center / 0.75rem no-repeat;
+  }
+  .form :global(textarea) {
+    display: block;
+    resize: vertical;
+  }
+  .form :global(button) {
+    justify-self: start;
+    padding: 0.95rem 1.5rem;
+    border: 2px solid var(--button);
+    border-radius: var(--corner);
+    background: var(--button);
+    color: var(--on-button);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .form :global(button:hover) {
+    background: transparent;
+    color: var(--text);
+  }
+  .form :global(button[aria-disabled]) {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  /* On its own background: it has to be read over any of the colors. */
+  .form :global([data-form-problem]:not([hidden])) {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    color: #b00034;
+    font-weight: 650;
+  }
+  .form :global([data-form-sent]) {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-family: var(--font-display);
+    font-stretch: 115%;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+</style>

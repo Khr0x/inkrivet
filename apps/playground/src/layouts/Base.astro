@@ -1,0 +1,106 @@
+---
+import type { PublicPage } from "@inkrivet/astro";
+import { styleAttrs } from "@inkrivet/astro/registry";
+
+type Props = Pick<PublicPage, "style" | "language">;
+
+const { style, language } = Astro.props;
+---
+
+<!doctype html>
+<html lang={language} {...styleAttrs(style)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --dark: #17352b;
+    --soft: #4c6359;
+    --action: #b3261e;
+    --action-dark: #96190f;
+    --paper: #eef1ea;
+    --text: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+    --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --corner: 0.25rem;
+    --edge: clamp(1.25rem, 5vw, 5rem);
+  }
+  /* Chosen in the panel, among the options of `cms/site.ts`. The first ones are the above. */
+  [data-palette="cocoa"] {
+    --dark: #3a2117;
+    --soft: #6f5547;
+    --action: #9c4a10;
+    --action-dark: #7d390a;
+    --paper: #f6efe5;
+  }
+  [data-palette="lake"] {
+    --dark: #12304a;
+    --soft: #48617a;
+    --action: #0b6a7c;
+    --action-dark: #075361;
+    --paper: #ebf1f5;
+  }
+  [data-font="plain"] {
+    --display: var(--text);
+  }
+  [data-buttons="square"] {
+    --corner: 0px;
+  }
+  [data-buttons="pill"] {
+    --corner: 999px;
+  }
+  /* Of the sections, the header and the footer: over the usual space of each one. */
+  :root {
+    --space: 1;
+    --zoom: 1;
+  }
+  :is([data-spacing], [data-space]) {
+    --space: 1;
+  }
+  [data-spacing="none"] {
+    --space: 0;
+  }
+  :is([data-spacing="compact"], [data-space="compact"]) {
+    --space: 0.5;
+  }
+  :is([data-spacing="roomy"], [data-space="roomy"]) {
+    --space: 1.75;
+  }
+  [data-background="white"] {
+    background: #fff;
+  }
+  [data-background="dark"] {
+    --soft: color-mix(in srgb, #fff 80%, var(--dark));
+    background: var(--dark);
+    color: #fff;
+  }
+  :is([data-title-size="small"], [data-size="small"]) {
+    --zoom: 0.85;
+  }
+  :is([data-title-size="large"], [data-size="large"]) {
+    --zoom: 1.2;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--dark);
+    font: 1.0625rem/1.55 var(--text);
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: 3px;
+  }
+</style>

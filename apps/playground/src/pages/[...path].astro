@@ -1,0 +1,9 @@
+---
+import { SitePage, resolvePublicPage } from "@inkrivet/astro/server";
+import registry from "../cms/registry.ts";
+
+const result = await resolvePublicPage(Astro, registry);
+if (result.kind === "response") return result.response;
+---
+
+<SitePage model={result.model} registry={registry} />

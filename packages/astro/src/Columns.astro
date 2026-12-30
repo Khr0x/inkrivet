@@ -1,0 +1,113 @@
+---
+import type { Column } from "@inkrivet/sdk";
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import type { RenderContext } from "./registry.ts";
+
+/**
+ * What a `columns` field holds. It only brings the grid: the site brings one component per
+ * piece, with `value` and `ctx`, and the styles. On a phone each column takes the whole width.
+ * `--column-gap` and `--piece-gap` set the space between them, and `--column-align` where the pieces go in a
+ * column with room to spare: `start`, `center` or `end`.
+ */
+interface Props {
+  ctx: RenderContext;
+  value: readonly Column[];
+  pieces: Record<string, AstroComponentFactory>;
+  /** Its name in the block. */
+  field?: string;
+  class?: string;
+}
+
+const { ctx, value, pieces, field = "columns", class: name } = Astro.props;
+const columns = value.map(({ id, span, pieces: inside }) => ({
+  attrs: { "data-span": span, ...(ctx.preview && { "data-cms-column": id }) },
+  inside: inside.map(({ id, type, props }) => {
+    const Piece = pieces[type];
+    if (!Piece) throw new Error(`the component of the piece ${type} is missing`);
+    return { Piece, props, ctx: ctx.piece(id), attrs: ctx.preview ? { "data-cms-piece": id } : {} };
+  }),
+}));
+---
+
+<div class:list={["columns", name]} data-count={columns.length} {...ctx.fieldAttrs(field)}>
+  {
+    columns.map(({ attrs, inside }) => (
+      <div class="column" {...attrs}>
+        {inside.map(({ Piece, props, ctx, attrs }) => (
+          <div class="piece" {...attrs}>
+            <Piece value={props} ctx={ctx} />
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .columns {
+    display: flex;
+    flex-direction: column;
+    gap: var(--column-gap, 2rem);
+  }
+  .column {
+    display: flex;
+    flex-direction: column;
+    justify-content: var(--column-align, start);
+    gap: var(--piece-gap, 1.25rem);
+    min-width: 0;
+    /* What is inside can measure itself against its column, with `cqi`. */
+    container-type: inline-size;
+  }
+  .piece {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  /* The space between them is taken from all of them alike, and what is left is shared out. */
+  @media (min-width: 40rem) {
+    .columns {
+      flex-flow: row wrap;
+    }
+    .column {
+      flex: var(--span) 1 0;
+    }
+    /* Four do not fit side by side on a tablet: two and two. */
+    [data-count="4"] > .column {
+      flex: 1 1 calc(50% - var(--column-gap, 2rem));
+    }
+  }
+  @media (min-width: 64rem) {
+    [data-count="4"] > .column {
+      flex: var(--span) 1 0;
+    }
+  }
+  [data-span="2"] {
+    --span: 2;
+  }
+  [data-span="3"] {
+    --span: 3;
+  }
+  [data-span="4"] {
+    --span: 4;
+  }
+  [data-span="5"] {
+    --span: 5;
+  }
+  [data-span="6"] {
+    --span: 6;
+  }
+  [data-span="7"] {
+    --span: 7;
+  }
+  [data-span="8"] {
+    --span: 8;
+  }
+  [data-span="9"] {
+    --span: 9;
+  }
+  [data-span="10"] {
+    --span: 10;
+  }
+  [data-span="12"] {
+    --span: 12;
+  }
+</style>

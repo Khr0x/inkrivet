@@ -1,0 +1,20 @@
+[package]
+name = "inkrivet-worker"
+description = "InkRivet entry point for Cloudflare Workers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+inkrivet-contracts.workspace = true
+inkrivet-core.workspace = true
+worker.workspace = true
+
+[lints]
+workspace = true

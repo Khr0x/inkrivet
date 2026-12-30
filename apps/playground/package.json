@@ -1,0 +1,19 @@
+{
+  "name": "@inkrivet/playground",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "check": "astro check",
+    "manifest": "inkrivet manifest src/cms/site.ts ../../contracts/blocks/loma-cafe.manifest.json",
+    "manifest:check": "inkrivet manifest src/cms/site.ts ../../contracts/blocks/loma-cafe.manifest.json --check"
+  },
+  "dependencies": {
+    "@astrojs/node": "11.2.2",
+    "@inkrivet/astro": "workspace:*",
+    "@inkrivet/sdk": "workspace:*",
+    "astro": "7.5.3"
+  },
+  "devDependencies": { "@astrojs/check": "0.9.12" }
+}

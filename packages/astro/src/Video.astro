@@ -1,0 +1,53 @@
+---
+import { playerOf } from "@inkrivet/sdk/schema";
+import VideoScript from "./VideoScript.astro";
+import type { RenderContext } from "./registry.ts";
+
+/**
+ * A `video` field. The `slot` is what shows before playing: a cover, a button. Nothing is
+ * requested from YouTube or Vimeo until the visitor presses it, except with `loop`, and without JavaScript it leads
+ * to the video there. The site gives it its size; the player takes all of it.
+ */
+interface Props {
+  ctx: RenderContext;
+  /** It may be missing in a draft. */
+  url: string;
+  /** What the video is, for whoever cannot see it. */
+  title: string;
+  /**
+   * It plays by itself when it comes into sight, muted and over and over, also when the visitor
+   * did not press anything: YouTube or Vimeo know then that they were there.
+   */
+  loop?: boolean;
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { ctx, url, title, loop = false, ...attributes } = Astro.props;
+const player = playerOf(url);
+---
+
+<div
+  {...attributes}
+  style="position:relative"
+  data-inkrivet-video={ctx.preview ? undefined : player}
+  data-loop={ctx.preview || !loop ? undefined : playerOf(url, { loop })}
+  data-title={title}
+>
+  <a href={player && url}><slot /></a>
+</div>
+{/* The preview does not allow scripts. */}
+{!ctx.preview && player && <VideoScript />}
+
+<style>
+  a {
+    position: absolute;
+    inset: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  /* Whatever goes past the box may be cut. */
+  a:focus-visible {
+    outline-offset: -6px;
+  }
+</style>

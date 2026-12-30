@@ -1,0 +1,38 @@
+{
+  "name": "@inkrivet/astro",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./registry": "./src/registry.ts",
+    "./server": "./src/server.ts",
+    "./Columns.astro": "./src/Columns.astro",
+    "./Form.astro": "./src/Form.astro",
+    "./Languages.astro": "./src/Languages.astro",
+    "./Lightbox.astro": "./src/Lightbox.astro",
+    "./Seo.astro": "./src/Seo.astro",
+    "./Text.astro": "./src/Text.astro",
+    "./Video.astro": "./src/Video.astro",
+    "./admin.astro": "./src/admin.astro",
+    "./preview.astro": "./src/preview.astro"
+  },
+  "scripts": {
+    "check": "astro check --root .",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@inkrivet/admin": "workspace:*",
+    "@inkrivet/client": "workspace:*",
+    "@inkrivet/sdk": "workspace:*",
+    "@tailwindcss/vite": "4.3.5"
+  },
+  "peerDependencies": {
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "astro": "7.5.3"
+  }
+}

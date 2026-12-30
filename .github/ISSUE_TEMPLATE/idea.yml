@@ -1,0 +1,14 @@
+name: Idea
+description: Something InkRivet could do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you are trying to do
+      description: The need behind the idea, and who has it - whoever builds the site or whoever edits it.
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work

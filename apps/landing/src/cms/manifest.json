@@ -1,0 +1,5271 @@
+{
+  "manifestId": "cronda-0b16f21679e6",
+  "schemaVersion": 1,
+  "themes": [
+    "cronda"
+  ],
+  "style": {
+    "palette": {
+      "label": "Colors",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "cobalt",
+            "label": "Cobalt",
+            "colors": [
+              "#1f3bff",
+              "#ff9ad5",
+              "#ffd92e",
+              "#0a0f33"
+            ]
+          },
+          {
+            "value": "forest",
+            "label": "Forest",
+            "colors": [
+              "#0a6b4e",
+              "#ffb39c",
+              "#d9f35a",
+              "#06281f"
+            ]
+          },
+          {
+            "value": "violet",
+            "label": "Violet",
+            "colors": [
+              "#6a26f5",
+              "#7ff0cf",
+              "#ffbe55",
+              "#1a0b38"
+            ]
+          },
+          {
+            "value": "ember",
+            "label": "Ember",
+            "colors": [
+              "#c42a10",
+              "#ffc3a3",
+              "#ffd766",
+              "#2b0f0a"
+            ]
+          }
+        ],
+        "style": true
+      }
+    },
+    "font": {
+      "label": "Font",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "wide",
+            "label": "Wide"
+          },
+          {
+            "value": "geometric",
+            "label": "Geometric"
+          },
+          {
+            "value": "serif",
+            "label": "With serifs"
+          },
+          {
+            "value": "mono",
+            "label": "Typewriter"
+          }
+        ],
+        "style": true
+      }
+    },
+    "buttons": {
+      "label": "Buttons",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "square",
+            "label": "Square"
+          },
+          {
+            "value": "rounded",
+            "label": "Rounded"
+          },
+          {
+            "value": "pill",
+            "label": "Pill"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerLayout": {
+      "label": "Layout",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "apart",
+            "label": "Apart"
+          },
+          {
+            "value": "together",
+            "label": "Together"
+          },
+          {
+            "value": "center",
+            "label": "Centered"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerBackground": {
+      "label": "Background",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "cobalt",
+            "label": "Main"
+          },
+          {
+            "value": "ink",
+            "label": "Dark"
+          },
+          {
+            "value": "pink",
+            "label": "Accent"
+          },
+          {
+            "value": "yellow",
+            "label": "Bright"
+          },
+          {
+            "value": "mist",
+            "label": "Light"
+          },
+          {
+            "value": "white",
+            "label": "White"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerSize": {
+      "label": "Text size",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "normal",
+            "label": "MD"
+          },
+          {
+            "value": "small",
+            "label": "SM"
+          },
+          {
+            "value": "large",
+            "label": "LG"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerMenu": {
+      "label": "Active link",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "line",
+            "label": "Line"
+          },
+          {
+            "value": "filled",
+            "label": "Filled"
+          },
+          {
+            "value": "bold",
+            "label": "Bold"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerMark": {
+      "label": "Logo",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "shown",
+            "label": "Shown"
+          },
+          {
+            "value": "hidden",
+            "label": "Hidden"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerLine": {
+      "label": "Border bottom",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "thin",
+            "label": "Thin"
+          },
+          {
+            "value": "thick",
+            "label": "Thick"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerScroll": {
+      "label": "Position",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "leaves",
+            "label": "Static"
+          },
+          {
+            "value": "stays",
+            "label": "Sticky"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerSpace": {
+      "label": "Padding top and bottom",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "normal",
+            "label": "MD"
+          },
+          {
+            "value": "small",
+            "label": "SM"
+          },
+          {
+            "value": "large",
+            "label": "LG"
+          },
+          {
+            "value": "huge",
+            "label": "XL"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerSides": {
+      "label": "Padding left and right",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "normal",
+            "label": "MD"
+          },
+          {
+            "value": "small",
+            "label": "SM"
+          },
+          {
+            "value": "large",
+            "label": "LG"
+          },
+          {
+            "value": "huge",
+            "label": "XL"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerLayout": {
+      "label": "Alignment",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerBackground": {
+      "label": "Background",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "ink",
+            "label": "Dark"
+          },
+          {
+            "value": "cobalt",
+            "label": "Main"
+          },
+          {
+            "value": "pink",
+            "label": "Accent"
+          },
+          {
+            "value": "yellow",
+            "label": "Bright"
+          },
+          {
+            "value": "mist",
+            "label": "Light"
+          },
+          {
+            "value": "white",
+            "label": "White"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerName": {
+      "label": "Site name",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "big",
+            "label": "Big"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "hidden",
+            "label": "Hidden"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerMenu": {
+      "label": "Menu",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "hidden",
+            "label": "Hidden"
+          },
+          {
+            "value": "shown",
+            "label": "Shown"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerSize": {
+      "label": "Text size",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "normal",
+            "label": "MD"
+          },
+          {
+            "value": "small",
+            "label": "SM"
+          },
+          {
+            "value": "large",
+            "label": "LG"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerAbove": {
+      "label": "Padding top",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "normal",
+            "label": "MD"
+          },
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "tiny",
+            "label": "XS"
+          },
+          {
+            "value": "small",
+            "label": "SM"
+          },
+          {
+            "value": "large",
+            "label": "LG"
+          },
+          {
+            "value": "huge",
+            "label": "XL"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerBelow": {
+      "label": "Padding bottom",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "normal",
+            "label": "MD"
+          },
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "tiny",
+            "label": "XS"
+          },
+          {
+            "value": "small",
+            "label": "SM"
+          },
+          {
+            "value": "large",
+            "label": "LG"
+          },
+          {
+            "value": "huge",
+            "label": "XL"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerSides": {
+      "label": "Padding left and right",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "normal",
+            "label": "MD"
+          },
+          {
+            "value": "small",
+            "label": "SM"
+          },
+          {
+            "value": "large",
+            "label": "LG"
+          },
+          {
+            "value": "huge",
+            "label": "XL"
+          }
+        ],
+        "style": true
+      }
+    }
+  },
+  "layouts": [
+    "default"
+  ],
+  "blocks": [
+    {
+      "type": "columns",
+      "version": 1,
+      "label": "Columns",
+      "fields": {
+        "columns": {
+          "label": "Columns",
+          "required": true,
+          "rule": {
+            "kind": "columns",
+            "maxItems": 4,
+            "pieces": [
+              {
+                "type": "heading",
+                "label": "Heading",
+                "fields": {
+                  "text": {
+                    "label": "Heading",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 120,
+                      "trim": true,
+                      "format": {
+                        "levels": [
+                          2,
+                          3
+                        ],
+                        "colors": [
+                          {
+                            "value": "accent",
+                            "label": "Accent"
+                          },
+                          {
+                            "value": "soft",
+                            "label": "Soft"
+                          },
+                          {
+                            "value": "highlight",
+                            "label": "Highlighted"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "size": {
+                    "label": "Size",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "medium",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "huge",
+                          "label": "XL"
+                        },
+                        {
+                          "value": "giant",
+                          "label": "2XL"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "color": {
+                    "label": "Color",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "text",
+                          "label": "Default"
+                        },
+                        {
+                          "value": "soft",
+                          "label": "Soft"
+                        },
+                        {
+                          "value": "accent",
+                          "label": "Accent"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "align": {
+                    "label": "Alignment",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "left",
+                          "label": "Left"
+                        },
+                        {
+                          "value": "center",
+                          "label": "Center"
+                        },
+                        {
+                          "value": "right",
+                          "label": "Right"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "label": "Text",
+                "fields": {
+                  "text": {
+                    "label": "Text",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 1200,
+                      "trim": true,
+                      "format": {
+                        "levels": [],
+                        "colors": [
+                          {
+                            "value": "accent",
+                            "label": "Accent"
+                          },
+                          {
+                            "value": "soft",
+                            "label": "Soft"
+                          },
+                          {
+                            "value": "highlight",
+                            "label": "Highlighted"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "size": {
+                    "label": "Size",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "normal",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        },
+                        {
+                          "value": "huge",
+                          "label": "XL"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "color": {
+                    "label": "Color",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "text",
+                          "label": "Default"
+                        },
+                        {
+                          "value": "soft",
+                          "label": "Soft"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "align": {
+                    "label": "Alignment",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "left",
+                          "label": "Left"
+                        },
+                        {
+                          "value": "center",
+                          "label": "Center"
+                        },
+                        {
+                          "value": "right",
+                          "label": "Right"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "image",
+                "label": "Image",
+                "fields": {
+                  "imageId": {
+                    "label": "Image",
+                    "required": true,
+                    "rule": {
+                      "kind": "media"
+                    }
+                  },
+                  "alt": {
+                    "label": "Alternative text",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 160,
+                      "trim": true
+                    }
+                  },
+                  "caption": {
+                    "label": "Caption",
+                    "required": false,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 160,
+                      "trim": true
+                    }
+                  },
+                  "href": {
+                    "label": "Link",
+                    "required": false,
+                    "rule": {
+                      "kind": "link"
+                    }
+                  },
+                  "shape": {
+                    "label": "Shape",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "original",
+                          "label": "Original"
+                        },
+                        {
+                          "value": "wide",
+                          "label": "Wide"
+                        },
+                        {
+                          "value": "square",
+                          "label": "Square"
+                        },
+                        {
+                          "value": "tall",
+                          "label": "Tall"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "focus": {
+                    "label": "Focus point",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "center",
+                          "label": "Center"
+                        },
+                        {
+                          "value": "top-left",
+                          "label": "Top left"
+                        },
+                        {
+                          "value": "top",
+                          "label": "Top"
+                        },
+                        {
+                          "value": "top-right",
+                          "label": "Top right"
+                        },
+                        {
+                          "value": "left",
+                          "label": "Left"
+                        },
+                        {
+                          "value": "right",
+                          "label": "Right"
+                        },
+                        {
+                          "value": "bottom-left",
+                          "label": "Bottom left"
+                        },
+                        {
+                          "value": "bottom",
+                          "label": "Bottom"
+                        },
+                        {
+                          "value": "bottom-right",
+                          "label": "Bottom right"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "width": {
+                    "label": "Width",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "full",
+                          "label": "100%"
+                        },
+                        {
+                          "value": "most",
+                          "label": "75%"
+                        },
+                        {
+                          "value": "half",
+                          "label": "50%"
+                        },
+                        {
+                          "value": "third",
+                          "label": "33%"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "align": {
+                    "label": "Alignment",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "left",
+                          "label": "Left"
+                        },
+                        {
+                          "value": "center",
+                          "label": "Center"
+                        },
+                        {
+                          "value": "right",
+                          "label": "Right"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "corners": {
+                    "label": "Rounded corners",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "none",
+                          "label": "None"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "medium",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        },
+                        {
+                          "value": "huge",
+                          "label": "XL"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "opens": {
+                    "label": "Its link opens in",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "same",
+                          "label": "The same tab"
+                        },
+                        {
+                          "value": "new",
+                          "label": "A new tab"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "button",
+                "label": "Button",
+                "fields": {
+                  "label": {
+                    "label": "Text",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 40,
+                      "trim": true
+                    }
+                  },
+                  "href": {
+                    "label": "Link",
+                    "required": true,
+                    "rule": {
+                      "kind": "link"
+                    }
+                  },
+                  "look": {
+                    "label": "Type",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "solid",
+                          "label": "Solid"
+                        },
+                        {
+                          "value": "outline",
+                          "label": "Outline"
+                        },
+                        {
+                          "value": "plain",
+                          "label": "Link"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "size": {
+                    "label": "Size",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "normal",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        },
+                        {
+                          "value": "huge",
+                          "label": "XL"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "fill": {
+                    "label": "Color of a solid one",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "site",
+                          "label": "The usual one"
+                        },
+                        {
+                          "value": "cobalt",
+                          "label": "Main"
+                        },
+                        {
+                          "value": "ink",
+                          "label": "Dark"
+                        },
+                        {
+                          "value": "pink",
+                          "label": "Accent"
+                        },
+                        {
+                          "value": "yellow",
+                          "label": "Bright"
+                        },
+                        {
+                          "value": "mist",
+                          "label": "Light"
+                        },
+                        {
+                          "value": "white",
+                          "label": "White"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "icon": {
+                    "label": "Icon",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "none",
+                          "label": "None"
+                        },
+                        {
+                          "value": "arrow",
+                          "label": "Arrow"
+                        },
+                        {
+                          "value": "outside",
+                          "label": "To another site"
+                        },
+                        {
+                          "value": "chat",
+                          "label": "Chat"
+                        },
+                        {
+                          "value": "phone",
+                          "label": "Phone"
+                        },
+                        {
+                          "value": "mail",
+                          "label": "Email"
+                        },
+                        {
+                          "value": "calendar",
+                          "label": "Calendar"
+                        },
+                        {
+                          "value": "download",
+                          "label": "Download"
+                        },
+                        {
+                          "value": "play",
+                          "label": "Play"
+                        },
+                        {
+                          "value": "cart",
+                          "label": "Cart"
+                        },
+                        {
+                          "value": "check",
+                          "label": "Check"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "align": {
+                    "label": "Alignment",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "left",
+                          "label": "Left"
+                        },
+                        {
+                          "value": "center",
+                          "label": "Center"
+                        },
+                        {
+                          "value": "right",
+                          "label": "Right"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "stretch": {
+                    "label": "Width",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "no",
+                          "label": "Its text"
+                        },
+                        {
+                          "value": "yes",
+                          "label": "The whole column"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "opens": {
+                    "label": "It opens in",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "same",
+                          "label": "The same tab"
+                        },
+                        {
+                          "value": "new",
+                          "label": "A new tab"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "list",
+                "label": "List",
+                "fields": {
+                  "items": {
+                    "label": "Items",
+                    "required": true,
+                    "rule": {
+                      "kind": "list",
+                      "maxItems": 12,
+                      "fields": {
+                        "text": {
+                          "label": "Text",
+                          "required": true,
+                          "rule": {
+                            "kind": "text",
+                            "maxLength": 160,
+                            "trim": true
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "marks": {
+                    "label": "Marks",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "check",
+                          "label": "Checks"
+                        },
+                        {
+                          "value": "dot",
+                          "label": "Dots"
+                        },
+                        {
+                          "value": "number",
+                          "label": "Numbers"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "card",
+                "label": "Card",
+                "fields": {
+                  "title": {
+                    "label": "Title",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 80,
+                      "trim": true
+                    }
+                  },
+                  "text": {
+                    "label": "Text",
+                    "required": false,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 400,
+                      "trim": true,
+                      "format": {
+                        "levels": [],
+                        "colors": [
+                          {
+                            "value": "accent",
+                            "label": "Accent"
+                          },
+                          {
+                            "value": "soft",
+                            "label": "Soft"
+                          },
+                          {
+                            "value": "highlight",
+                            "label": "Highlighted"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "label": {
+                    "label": "Link text",
+                    "required": false,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 40,
+                      "trim": true
+                    }
+                  },
+                  "href": {
+                    "label": "Link",
+                    "required": false,
+                    "rule": {
+                      "kind": "link"
+                    }
+                  },
+                  "size": {
+                    "label": "Text size",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "normal",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        },
+                        {
+                          "value": "huge",
+                          "label": "XL"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "align": {
+                    "label": "Alignment",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "left",
+                          "label": "Left"
+                        },
+                        {
+                          "value": "center",
+                          "label": "Center"
+                        },
+                        {
+                          "value": "right",
+                          "label": "Right"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "background": {
+                    "label": "Background",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "outline",
+                          "label": "Only a border"
+                        },
+                        {
+                          "value": "cobalt",
+                          "label": "Main"
+                        },
+                        {
+                          "value": "ink",
+                          "label": "Dark"
+                        },
+                        {
+                          "value": "pink",
+                          "label": "Accent"
+                        },
+                        {
+                          "value": "yellow",
+                          "label": "Bright"
+                        },
+                        {
+                          "value": "mist",
+                          "label": "Light"
+                        },
+                        {
+                          "value": "white",
+                          "label": "White"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "inner": {
+                    "label": "Padding",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "normal",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        },
+                        {
+                          "value": "huge",
+                          "label": "XL"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "video",
+                "label": "Video",
+                "fields": {
+                  "url": {
+                    "label": "Video",
+                    "required": true,
+                    "rule": {
+                      "kind": "video"
+                    }
+                  },
+                  "title": {
+                    "label": "Title",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 100,
+                      "trim": true
+                    }
+                  },
+                  "imageId": {
+                    "label": "Cover",
+                    "required": false,
+                    "rule": {
+                      "kind": "media"
+                    }
+                  },
+                  "caption": {
+                    "label": "Caption",
+                    "required": false,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 160,
+                      "trim": true
+                    }
+                  },
+                  "plays": {
+                    "label": "It plays",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "pressed",
+                          "label": "When pressed"
+                        },
+                        {
+                          "value": "loop",
+                          "label": "By itself, muted and repeating"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "shape": {
+                    "label": "Shape",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "wide",
+                          "label": "Wide"
+                        },
+                        {
+                          "value": "square",
+                          "label": "Square"
+                        },
+                        {
+                          "value": "tall",
+                          "label": "Upright"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "width": {
+                    "label": "Width",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "full",
+                          "label": "100%"
+                        },
+                        {
+                          "value": "most",
+                          "label": "75%"
+                        },
+                        {
+                          "value": "half",
+                          "label": "50%"
+                        },
+                        {
+                          "value": "third",
+                          "label": "33%"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "align": {
+                    "label": "Alignment",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "left",
+                          "label": "Left"
+                        },
+                        {
+                          "value": "center",
+                          "label": "Center"
+                        },
+                        {
+                          "value": "right",
+                          "label": "Right"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "corners": {
+                    "label": "Rounded corners",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "none",
+                          "label": "None"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "medium",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        },
+                        {
+                          "value": "huge",
+                          "label": "XL"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "gallery",
+                "label": "Gallery",
+                "fields": {
+                  "images": {
+                    "label": "Images",
+                    "required": true,
+                    "rule": {
+                      "kind": "list",
+                      "maxItems": 24,
+                      "fields": {
+                        "imageId": {
+                          "label": "Image",
+                          "required": true,
+                          "rule": {
+                            "kind": "media"
+                          }
+                        },
+                        "alt": {
+                          "label": "Alternative text",
+                          "required": true,
+                          "rule": {
+                            "kind": "text",
+                            "maxLength": 160,
+                            "trim": true
+                          }
+                        },
+                        "caption": {
+                          "label": "Caption",
+                          "required": false,
+                          "rule": {
+                            "kind": "text",
+                            "maxLength": 160,
+                            "trim": true
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "across": {
+                    "label": "Side by side",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "three",
+                          "label": "Three"
+                        },
+                        {
+                          "value": "two",
+                          "label": "Two"
+                        },
+                        {
+                          "value": "four",
+                          "label": "Four"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "shape": {
+                    "label": "Shape",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "square",
+                          "label": "Square"
+                        },
+                        {
+                          "value": "wide",
+                          "label": "Wide"
+                        },
+                        {
+                          "value": "tall",
+                          "label": "Tall"
+                        },
+                        {
+                          "value": "original",
+                          "label": "Original"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "gap": {
+                    "label": "Gap",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "none",
+                          "label": "None"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "corners": {
+                    "label": "Rounded corners",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "none",
+                          "label": "None"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "medium",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        },
+                        {
+                          "value": "huge",
+                          "label": "XL"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "enlarge": {
+                    "label": "Pressing one enlarges it",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "no",
+                          "label": "No"
+                        },
+                        {
+                          "value": "yes",
+                          "label": "Yes"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "faq",
+                "label": "Questions and answers",
+                "fields": {
+                  "items": {
+                    "label": "Questions",
+                    "required": true,
+                    "rule": {
+                      "kind": "list",
+                      "maxItems": 24,
+                      "fields": {
+                        "question": {
+                          "label": "Question",
+                          "required": true,
+                          "rule": {
+                            "kind": "text",
+                            "maxLength": 160,
+                            "trim": true
+                          }
+                        },
+                        "answer": {
+                          "label": "Answer",
+                          "required": true,
+                          "rule": {
+                            "kind": "text",
+                            "maxLength": 1200,
+                            "trim": true,
+                            "format": {
+                              "levels": [],
+                              "colors": [
+                                {
+                                  "value": "accent",
+                                  "label": "Accent"
+                                },
+                                {
+                                  "value": "soft",
+                                  "label": "Soft"
+                                },
+                                {
+                                  "value": "highlight",
+                                  "label": "Highlighted"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "starts": {
+                    "label": "On the site, they start",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "closed",
+                          "label": "Closed"
+                        },
+                        {
+                          "value": "first",
+                          "label": "First open"
+                        },
+                        {
+                          "value": "open",
+                          "label": "Open"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "look": {
+                    "label": "Type",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "lines",
+                          "label": "Lines"
+                        },
+                        {
+                          "value": "boxes",
+                          "label": "Boxes"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "testimonial",
+                "label": "Testimonial",
+                "fields": {
+                  "quote": {
+                    "label": "Quote",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 500,
+                      "trim": true,
+                      "format": {
+                        "levels": [],
+                        "colors": [
+                          {
+                            "value": "accent",
+                            "label": "Accent"
+                          },
+                          {
+                            "value": "soft",
+                            "label": "Soft"
+                          },
+                          {
+                            "value": "highlight",
+                            "label": "Highlighted"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "name": {
+                    "label": "Who says it",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 80,
+                      "trim": true
+                    }
+                  },
+                  "role": {
+                    "label": "Role or company",
+                    "required": false,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 100,
+                      "trim": true
+                    }
+                  },
+                  "imageId": {
+                    "label": "Photo",
+                    "required": false,
+                    "rule": {
+                      "kind": "media"
+                    }
+                  },
+                  "size": {
+                    "label": "Size",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "medium",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "background": {
+                    "label": "Background",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "none",
+                          "label": "None"
+                        },
+                        {
+                          "value": "outline",
+                          "label": "Only a border"
+                        },
+                        {
+                          "value": "cobalt",
+                          "label": "Main"
+                        },
+                        {
+                          "value": "ink",
+                          "label": "Dark"
+                        },
+                        {
+                          "value": "pink",
+                          "label": "Accent"
+                        },
+                        {
+                          "value": "yellow",
+                          "label": "Bright"
+                        },
+                        {
+                          "value": "mist",
+                          "label": "Light"
+                        },
+                        {
+                          "value": "white",
+                          "label": "White"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "inner": {
+                    "label": "Padding",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "normal",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        },
+                        {
+                          "value": "huge",
+                          "label": "XL"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "separator",
+                "label": "Separator",
+                "fields": {
+                  "look": {
+                    "label": "Type",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "line",
+                          "label": "Line"
+                        },
+                        {
+                          "value": "empty",
+                          "label": "Empty space"
+                        }
+                      ],
+                      "style": true
+                    }
+                  },
+                  "size": {
+                    "label": "Size",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "medium",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "anchor": {
+          "label": "Anchor",
+          "required": false,
+          "rule": {
+            "kind": "anchor"
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "white",
+                "label": "White"
+              },
+              {
+                "value": "cobalt",
+                "label": "Main"
+              },
+              {
+                "value": "ink",
+                "label": "Dark"
+              },
+              {
+                "value": "pink",
+                "label": "Accent"
+              },
+              {
+                "value": "yellow",
+                "label": "Bright"
+              },
+              {
+                "value": "mist",
+                "label": "Light"
+              }
+            ],
+            "style": true
+          }
+        },
+        "above": {
+          "label": "Padding top",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "below": {
+          "label": "Padding bottom",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "sides": {
+          "label": "Padding left and right",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "photo": {
+          "label": "Background photo",
+          "required": false,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "photoFocus": {
+          "label": "Focus point of the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "top-left",
+                "label": "Top left"
+              },
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "top-right",
+                "label": "Top right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom left"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "shade": {
+          "label": "Color over the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "strong",
+                "label": "Strong"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "light",
+                "label": "Light"
+              }
+            ],
+            "style": true
+          }
+        },
+        "width": {
+          "label": "Width",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "wide",
+                "label": "Wide"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "narrow",
+                "label": "Narrow"
+              },
+              {
+                "value": "full",
+                "label": "Edge to edge"
+              }
+            ],
+            "style": true
+          }
+        },
+        "gap": {
+          "label": "Gap between columns",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              }
+            ],
+            "style": true
+          }
+        },
+        "stack": {
+          "label": "Gap between items",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              }
+            ],
+            "style": true
+          }
+        },
+        "height": {
+          "label": "Height",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "content",
+                "label": "As tall as its content"
+              },
+              {
+                "value": "half",
+                "label": "Half the screen"
+              },
+              {
+                "value": "screen",
+                "label": "The whole screen"
+              }
+            ],
+            "style": true
+          }
+        },
+        "position": {
+          "label": "Vertical align",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "middle",
+                "label": "Middle"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    },
+    {
+      "type": "hero",
+      "version": 1,
+      "label": "Hero",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 80,
+            "trim": true,
+            "format": {
+              "levels": [
+                1,
+                2
+              ],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "description": {
+          "label": "Description",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 240,
+            "trim": true,
+            "format": {
+              "levels": [],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "ctaLabel": {
+          "label": "Main button",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 30,
+            "trim": true
+          }
+        },
+        "ctaHref": {
+          "label": "Main button link",
+          "required": true,
+          "rule": {
+            "kind": "link"
+          }
+        },
+        "moreLabel": {
+          "label": "Second button",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 30,
+            "trim": true
+          }
+        },
+        "moreHref": {
+          "label": "Second button link",
+          "required": false,
+          "rule": {
+            "kind": "link"
+          }
+        },
+        "jobs": {
+          "label": "Jobs on the board",
+          "required": false,
+          "rule": {
+            "kind": "list",
+            "maxItems": 8,
+            "fields": {
+              "name": {
+                "label": "Name",
+                "required": true,
+                "rule": {
+                  "kind": "text",
+                  "maxLength": 40,
+                  "trim": true
+                }
+              },
+              "every": {
+                "label": "Runs every",
+                "required": true,
+                "rule": {
+                  "kind": "select",
+                  "options": [
+                    {
+                      "value": "minute",
+                      "label": "Minute"
+                    },
+                    {
+                      "value": "quarter",
+                      "label": "15 minutes"
+                    },
+                    {
+                      "value": "hour",
+                      "label": "Hour"
+                    },
+                    {
+                      "value": "day",
+                      "label": "Day"
+                    }
+                  ]
+                }
+              },
+              "health": {
+                "label": "Lately",
+                "required": true,
+                "rule": {
+                  "kind": "select",
+                  "options": [
+                    {
+                      "value": "fine",
+                      "label": "All fine"
+                    },
+                    {
+                      "value": "retried",
+                      "label": "One needed a retry"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "caption": {
+          "label": "Below the board",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 160,
+            "trim": true
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "cobalt",
+                "label": "Main"
+              },
+              {
+                "value": "ink",
+                "label": "Dark"
+              },
+              {
+                "value": "pink",
+                "label": "Accent"
+              },
+              {
+                "value": "yellow",
+                "label": "Bright"
+              },
+              {
+                "value": "mist",
+                "label": "Light"
+              },
+              {
+                "value": "white",
+                "label": "White"
+              }
+            ],
+            "style": true
+          }
+        },
+        "above": {
+          "label": "Padding top",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "below": {
+          "label": "Padding bottom",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "sides": {
+          "label": "Padding left and right",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "photo": {
+          "label": "Background photo",
+          "required": false,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "photoFocus": {
+          "label": "Focus point of the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "top-left",
+                "label": "Top left"
+              },
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "top-right",
+                "label": "Top right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom left"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "shade": {
+          "label": "Color over the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "strong",
+                "label": "Strong"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "light",
+                "label": "Light"
+              }
+            ],
+            "style": true
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "titleSize": {
+          "label": "Title size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "descriptionSize": {
+          "label": "Description size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "motion": {
+          "label": "Board",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "moving",
+                "label": "Moving"
+              },
+              {
+                "value": "still",
+                "label": "Still"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    },
+    {
+      "type": "features",
+      "version": 1,
+      "label": "Features",
+      "fields": {
+        "anchor": {
+          "label": "Anchor",
+          "required": false,
+          "rule": {
+            "kind": "anchor"
+          }
+        },
+        "title": {
+          "label": "Title",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 100,
+            "trim": true,
+            "format": {
+              "levels": [
+                2,
+                3
+              ],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "items": {
+          "label": "Features",
+          "required": true,
+          "rule": {
+            "kind": "list",
+            "maxItems": 8,
+            "fields": {
+              "title": {
+                "label": "Title",
+                "required": true,
+                "rule": {
+                  "kind": "text",
+                  "maxLength": 60,
+                  "trim": true
+                }
+              },
+              "description": {
+                "label": "Description",
+                "required": false,
+                "rule": {
+                  "kind": "text",
+                  "maxLength": 240,
+                  "trim": true
+                }
+              },
+              "drawing": {
+                "label": "Drawing",
+                "required": true,
+                "rule": {
+                  "kind": "select",
+                  "options": [
+                    {
+                      "value": "retry",
+                      "label": "Retries"
+                    },
+                    {
+                      "value": "queue",
+                      "label": "One after another"
+                    },
+                    {
+                      "value": "alert",
+                      "label": "One stands out"
+                    },
+                    {
+                      "value": "logs",
+                      "label": "Lines"
+                    },
+                    {
+                      "value": "none",
+                      "label": "None"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "mist",
+                "label": "Light"
+              },
+              {
+                "value": "cobalt",
+                "label": "Main"
+              },
+              {
+                "value": "ink",
+                "label": "Dark"
+              },
+              {
+                "value": "pink",
+                "label": "Accent"
+              },
+              {
+                "value": "yellow",
+                "label": "Bright"
+              },
+              {
+                "value": "white",
+                "label": "White"
+              }
+            ],
+            "style": true
+          }
+        },
+        "above": {
+          "label": "Padding top",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "below": {
+          "label": "Padding bottom",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "sides": {
+          "label": "Padding left and right",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "photo": {
+          "label": "Background photo",
+          "required": false,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "photoFocus": {
+          "label": "Focus point of the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "top-left",
+                "label": "Top left"
+              },
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "top-right",
+                "label": "Top right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom left"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "shade": {
+          "label": "Color over the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "strong",
+                "label": "Strong"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "light",
+                "label": "Light"
+              }
+            ],
+            "style": true
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "titleSize": {
+          "label": "Title size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "tiles": {
+          "label": "Tiles",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "color",
+                "label": "Color"
+              },
+              {
+                "value": "plain",
+                "label": "Plain"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    },
+    {
+      "type": "showcase",
+      "version": 1,
+      "label": "Image and text",
+      "fields": {
+        "anchor": {
+          "label": "Anchor",
+          "required": false,
+          "rule": {
+            "kind": "anchor"
+          }
+        },
+        "title": {
+          "label": "Title",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 100,
+            "trim": true,
+            "format": {
+              "levels": [
+                2,
+                3
+              ],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "description": {
+          "label": "Description",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 500,
+            "trim": true,
+            "format": {
+              "levels": [],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "linkLabel": {
+          "label": "Button",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 30,
+            "trim": true
+          }
+        },
+        "linkHref": {
+          "label": "Button link",
+          "required": false,
+          "rule": {
+            "kind": "link"
+          }
+        },
+        "imageId": {
+          "label": "Image",
+          "required": true,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "imageAlt": {
+          "label": "Alternative text",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 200,
+            "trim": true
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "ink",
+                "label": "Dark"
+              },
+              {
+                "value": "cobalt",
+                "label": "Main"
+              },
+              {
+                "value": "pink",
+                "label": "Accent"
+              },
+              {
+                "value": "yellow",
+                "label": "Bright"
+              },
+              {
+                "value": "mist",
+                "label": "Light"
+              },
+              {
+                "value": "white",
+                "label": "White"
+              }
+            ],
+            "style": true
+          }
+        },
+        "above": {
+          "label": "Padding top",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "below": {
+          "label": "Padding bottom",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "sides": {
+          "label": "Padding left and right",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "photo": {
+          "label": "Background photo",
+          "required": false,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "photoFocus": {
+          "label": "Focus point of the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "top-left",
+                "label": "Top left"
+              },
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "top-right",
+                "label": "Top right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom left"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "shade": {
+          "label": "Color over the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "strong",
+                "label": "Strong"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "light",
+                "label": "Light"
+              }
+            ],
+            "style": true
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "titleSize": {
+          "label": "Title size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "descriptionSize": {
+          "label": "Description size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "shape": {
+          "label": "Image shape",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "original",
+                "label": "Original"
+              },
+              {
+                "value": "wide",
+                "label": "Wide"
+              },
+              {
+                "value": "square",
+                "label": "Square"
+              },
+              {
+                "value": "tall",
+                "label": "Tall"
+              }
+            ],
+            "style": true
+          }
+        },
+        "focus": {
+          "label": "Focus point",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "top-left",
+                "label": "Top left"
+              },
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "top-right",
+                "label": "Top right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom left"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "corners": {
+          "label": "Rounded corners",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "medium",
+                "label": "MD"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "side": {
+          "label": "Image side",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    },
+    {
+      "type": "pricing",
+      "version": 1,
+      "label": "Pricing",
+      "fields": {
+        "anchor": {
+          "label": "Anchor",
+          "required": false,
+          "rule": {
+            "kind": "anchor"
+          }
+        },
+        "title": {
+          "label": "Title",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 100,
+            "trim": true,
+            "format": {
+              "levels": [
+                1,
+                2
+              ],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "description": {
+          "label": "Description",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 240,
+            "trim": true,
+            "format": {
+              "levels": [],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "plans": {
+          "label": "Plans",
+          "required": true,
+          "rule": {
+            "kind": "list",
+            "maxItems": 4,
+            "fields": {
+              "name": {
+                "label": "Name",
+                "required": true,
+                "rule": {
+                  "kind": "text",
+                  "maxLength": 30,
+                  "trim": true
+                }
+              },
+              "priceMinor": {
+                "label": "Dollars a month",
+                "required": true,
+                "rule": {
+                  "kind": "integer",
+                  "min": 0,
+                  "max": 1000000,
+                  "decimals": 2
+                }
+              },
+              "description": {
+                "label": "Who it is for",
+                "required": false,
+                "rule": {
+                  "kind": "text",
+                  "maxLength": 100,
+                  "trim": true
+                }
+              },
+              "includes": {
+                "label": "Includes, one per line",
+                "required": false,
+                "rule": {
+                  "kind": "text",
+                  "maxLength": 400,
+                  "trim": true
+                }
+              },
+              "ctaLabel": {
+                "label": "Button",
+                "required": true,
+                "rule": {
+                  "kind": "text",
+                  "maxLength": 30,
+                  "trim": true
+                }
+              },
+              "ctaHref": {
+                "label": "Link",
+                "required": true,
+                "rule": {
+                  "kind": "link"
+                }
+              },
+              "highlight": {
+                "label": "Highlight",
+                "required": false,
+                "rule": {
+                  "kind": "select",
+                  "options": [
+                    {
+                      "value": "no",
+                      "label": "No"
+                    },
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    }
+                  ],
+                  "style": true
+                }
+              }
+            }
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "mist",
+                "label": "Light"
+              },
+              {
+                "value": "cobalt",
+                "label": "Main"
+              },
+              {
+                "value": "ink",
+                "label": "Dark"
+              },
+              {
+                "value": "pink",
+                "label": "Accent"
+              },
+              {
+                "value": "yellow",
+                "label": "Bright"
+              },
+              {
+                "value": "white",
+                "label": "White"
+              }
+            ],
+            "style": true
+          }
+        },
+        "above": {
+          "label": "Padding top",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "below": {
+          "label": "Padding bottom",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "sides": {
+          "label": "Padding left and right",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "photo": {
+          "label": "Background photo",
+          "required": false,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "photoFocus": {
+          "label": "Focus point of the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "top-left",
+                "label": "Top left"
+              },
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "top-right",
+                "label": "Top right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom left"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "shade": {
+          "label": "Color over the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "strong",
+                "label": "Strong"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "light",
+                "label": "Light"
+              }
+            ],
+            "style": true
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "titleSize": {
+          "label": "Title size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "descriptionSize": {
+          "label": "Description size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    },
+    {
+      "type": "posts",
+      "version": 1,
+      "label": "Blog posts",
+      "fields": {
+        "anchor": {
+          "label": "Anchor",
+          "required": false,
+          "rule": {
+            "kind": "anchor"
+          }
+        },
+        "title": {
+          "label": "Title",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 100,
+            "trim": true,
+            "format": {
+              "levels": [
+                2,
+                1
+              ],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "description": {
+          "label": "Description",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 240,
+            "trim": true,
+            "format": {
+              "levels": [],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "posts": {
+          "label": "How many posts",
+          "required": false,
+          "rule": {
+            "kind": "entries",
+            "collection": "blog"
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "white",
+                "label": "White"
+              },
+              {
+                "value": "cobalt",
+                "label": "Main"
+              },
+              {
+                "value": "ink",
+                "label": "Dark"
+              },
+              {
+                "value": "pink",
+                "label": "Accent"
+              },
+              {
+                "value": "yellow",
+                "label": "Bright"
+              },
+              {
+                "value": "mist",
+                "label": "Light"
+              }
+            ],
+            "style": true
+          }
+        },
+        "above": {
+          "label": "Padding top",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "below": {
+          "label": "Padding bottom",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "sides": {
+          "label": "Padding left and right",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "photo": {
+          "label": "Background photo",
+          "required": false,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "photoFocus": {
+          "label": "Focus point of the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "top-left",
+                "label": "Top left"
+              },
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "top-right",
+                "label": "Top right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom left"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "shade": {
+          "label": "Color over the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "strong",
+                "label": "Strong"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "light",
+                "label": "Light"
+              }
+            ],
+            "style": true
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "titleSize": {
+          "label": "Title size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "descriptionSize": {
+          "label": "Description size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "layout": {
+          "label": "Layout",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "cards",
+                "label": "Cards"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    },
+    {
+      "type": "contact",
+      "version": 1,
+      "label": "Contact form",
+      "fields": {
+        "anchor": {
+          "label": "Anchor",
+          "required": false,
+          "rule": {
+            "kind": "anchor"
+          }
+        },
+        "title": {
+          "label": "Title",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 100,
+            "trim": true,
+            "format": {
+              "levels": [
+                2,
+                3
+              ],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "description": {
+          "label": "Description",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 280,
+            "trim": true,
+            "format": {
+              "levels": [],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "questions": {
+          "label": "Questions",
+          "required": true,
+          "rule": {
+            "kind": "questions",
+            "maxItems": 20,
+            "start": [
+              {
+                "kind": "email",
+                "label": "Work email",
+                "required": true,
+                "options": []
+              },
+              {
+                "kind": "message",
+                "label": "What do you want to run?",
+                "required": true,
+                "options": []
+              }
+            ]
+          }
+        },
+        "submitLabel": {
+          "label": "Button",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 40,
+            "trim": true
+          }
+        },
+        "sentMessage": {
+          "label": "Message once received",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 200,
+            "trim": true
+          }
+        },
+        "privacy": {
+          "label": "Privacy notice",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 400,
+            "trim": true
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "pink",
+                "label": "Accent"
+              },
+              {
+                "value": "cobalt",
+                "label": "Main"
+              },
+              {
+                "value": "ink",
+                "label": "Dark"
+              },
+              {
+                "value": "yellow",
+                "label": "Bright"
+              },
+              {
+                "value": "mist",
+                "label": "Light"
+              },
+              {
+                "value": "white",
+                "label": "White"
+              }
+            ],
+            "style": true
+          }
+        },
+        "above": {
+          "label": "Padding top",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "below": {
+          "label": "Padding bottom",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "sides": {
+          "label": "Padding left and right",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "photo": {
+          "label": "Background photo",
+          "required": false,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "photoFocus": {
+          "label": "Focus point of the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "top-left",
+                "label": "Top left"
+              },
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "top-right",
+                "label": "Top right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom left"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "shade": {
+          "label": "Color over the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "strong",
+                "label": "Strong"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "light",
+                "label": "Light"
+              }
+            ],
+            "style": true
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "titleSize": {
+          "label": "Title size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "descriptionSize": {
+          "label": "Description size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    },
+    {
+      "type": "post",
+      "version": 1,
+      "label": "Post",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 100,
+            "trim": true,
+            "format": {
+              "levels": [
+                1
+              ],
+              "colors": [
+                {
+                  "value": "accent",
+                  "label": "Accent"
+                },
+                {
+                  "value": "soft",
+                  "label": "Soft"
+                },
+                {
+                  "value": "highlight",
+                  "label": "Highlighted"
+                }
+              ]
+            }
+          }
+        },
+        "summary": {
+          "label": "Summary",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 240,
+            "trim": true
+          }
+        },
+        "date": {
+          "label": "Date",
+          "required": true,
+          "rule": {
+            "kind": "date"
+          }
+        },
+        "author": {
+          "label": "Author",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 60,
+            "trim": true
+          }
+        },
+        "cover": {
+          "label": "Cover",
+          "required": false,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "coverAlt": {
+          "label": "Alternative text of the cover",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 200,
+            "trim": true
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "mist",
+                "label": "Light"
+              },
+              {
+                "value": "cobalt",
+                "label": "Main"
+              },
+              {
+                "value": "ink",
+                "label": "Dark"
+              },
+              {
+                "value": "pink",
+                "label": "Accent"
+              },
+              {
+                "value": "yellow",
+                "label": "Bright"
+              },
+              {
+                "value": "white",
+                "label": "White"
+              }
+            ],
+            "style": true
+          }
+        },
+        "above": {
+          "label": "Padding top",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "below": {
+          "label": "Padding bottom",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "tiny",
+                "label": "XS"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "sides": {
+          "label": "Padding left and right",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "photo": {
+          "label": "Background photo",
+          "required": false,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "photoFocus": {
+          "label": "Focus point of the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "top-left",
+                "label": "Top left"
+              },
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "top-right",
+                "label": "Top right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom left"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "shade": {
+          "label": "Color over the background photo",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "strong",
+                "label": "Strong"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "light",
+                "label": "Light"
+              }
+            ],
+            "style": true
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "titleSize": {
+          "label": "Title size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        },
+        "focus": {
+          "label": "Focus point",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "top-left",
+                "label": "Top left"
+              },
+              {
+                "value": "top",
+                "label": "Top"
+              },
+              {
+                "value": "top-right",
+                "label": "Top right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom left"
+              },
+              {
+                "value": "bottom",
+                "label": "Bottom"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom right"
+              }
+            ],
+            "style": true
+          }
+        },
+        "corners": {
+          "label": "Rounded corners",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "medium",
+                "label": "MD"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              },
+              {
+                "value": "huge",
+                "label": "XL"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    }
+  ],
+  "collections": [
+    {
+      "name": "blog",
+      "label": "Blog",
+      "item": "Post",
+      "path": "/blog",
+      "block": "post",
+      "title": "title",
+      "description": "summary",
+      "date": "date",
+      "start": {
+        "block": "columns",
+        "pieces": [
+          "text"
+        ],
+        "props": {
+          "width": "narrow"
+        }
+      }
+    }
+  ]
+}

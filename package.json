@@ -1,0 +1,30 @@
+{
+  "name": "inkrivet",
+  "description": "Visual CMS for Astro",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Khr0x/inkrivet.git" },
+  "private": true,
+  "packageManager": "pnpm@10.33.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "cargo build -q -p inkrivet-api && node scripts/dev.mjs",
+    "lint": "biome check --error-on-warnings",
+    "format": "biome check --write",
+    "check": "pnpm -r --parallel run check && pnpm --filter \"./apps/*\" manifest:check",
+    "test": "pnpm -r --parallel run test",
+    "test:e2e": "cargo build -q -p inkrivet-api && pnpm --filter \"./apps/*\" build && node --test --test-concurrency=5 tests/e2e/*.test.mjs",
+    "build:worker": "cd crates/worker && worker-build --release",
+    "test:worker": "pnpm build:worker && node --test tests/cloudflare/probe.test.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "24.19.5",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.177.0"
+  },
+  "type": "module"
+}

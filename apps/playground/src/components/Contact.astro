@@ -1,0 +1,112 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Form from "@inkrivet/astro/Form.astro";
+import Text from "@inkrivet/astro/Text.astro";
+import type { ContactProps } from "../cms/blocks/contact.ts";
+
+interface Props {
+  value: ContactProps;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+---
+
+<section
+  id={value.anchor || undefined}
+  data-background={value.background}
+  data-spacing={value.spacing}
+  {...ctx.blockAttrs()}
+>
+  <div>
+    <Text as="h2" class="title" data-title-size={value.titleSize} value={value.title} {...ctx.fieldAttrs("title")} />
+    {value.description && <Text as="p" value={value.description} {...ctx.fieldAttrs("description")} />}
+  </div>
+  <div class="form" {...ctx.fieldAttrs("questions")}>
+    <Form
+      ctx={ctx}
+      questions={value.questions}
+      submit={value.submitLabel}
+      submitField="submitLabel"
+      sent={value.sentMessage}
+    >
+      {value.privacy && <p class="privacy" {...ctx.fieldAttrs("privacy")}>{value.privacy}</p>}
+    </Form>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem 4rem;
+    padding: calc(clamp(3rem, 8vw, 6rem) * var(--space)) var(--edge);
+  }
+  .title {
+    margin: 0 0 1rem;
+    font: 500 calc(clamp(1.9rem, 4vw, 2.75rem) * var(--zoom)) / 1.1 var(--display);
+  }
+  h3.title {
+    font-size: calc(1.5rem * var(--zoom));
+  }
+  .privacy {
+    margin: 0;
+    color: var(--soft);
+    font-size: 0.9375rem;
+    white-space: pre-line;
+  }
+  .form :global(form:not([hidden])) {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 34rem;
+  }
+  .form :global(label) {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+  .form :global(small) {
+    color: var(--soft);
+    font-weight: 400;
+  }
+  .form :global(:is(input, textarea, select)) {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    background: #fff;
+    border: 1px solid var(--soft);
+    border-radius: min(var(--corner), 0.75rem);
+    color: inherit;
+    font: inherit;
+  }
+  .form :global(textarea) {
+    display: block;
+    resize: vertical;
+  }
+  .form :global(button) {
+    justify-self: start;
+    padding: 0.8rem 1.4rem;
+    background: var(--action);
+    border: 0;
+    border-radius: var(--corner);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .form :global(button:hover) {
+    background: var(--action-dark);
+  }
+  .form :global(button[aria-disabled]) {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .form :global([data-form-problem]) {
+    margin: 0;
+    color: var(--action);
+    font-weight: 600;
+  }
+  .form :global([data-form-sent]) {
+    margin: 0;
+    font: 500 1.375rem/1.4 var(--display);
+  }
+</style>

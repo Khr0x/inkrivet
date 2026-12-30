@@ -1,0 +1,44 @@
+{
+  "kind": "page",
+  "language": "en",
+  "languages": [
+    { "code": "en", "label": "English", "path": "/" },
+    { "code": "es", "label": "Español", "path": "/es" }
+  ],
+  "home": "/",
+  "theme": "loma",
+  "style": {},
+  "name": "Loma Café",
+  "footer": "Tuxtla Gutiérrez, Chiapas",
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "/"
+    }
+  ],
+  "path": "/",
+  "layout": "default",
+  "seo": {
+    "title": "Loma Café",
+    "description": "Specialty coffee from Chiapas.",
+    "index": true
+  },
+  "blocks": [
+    {
+      "id": "blk_intro",
+      "type": "hero",
+      "version": 1,
+      "props": {
+        "title": "From the mountains to your cup.",
+        "imageId": "img_farm"
+      }
+    }
+  ],
+  "media": {
+    "img_farm": {
+      "url": "/_cms/media/img_farm/1600.jpg",
+      "width": 1600,
+      "height": 1000
+    }
+  }
+}

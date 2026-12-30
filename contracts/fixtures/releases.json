@@ -1,0 +1,8 @@
+{
+  "releases": [
+    { "revision": 13, "publishedAt": "2026-12-26T18:42:00Z", "publishedBy": "admin@example.com" },
+    { "revision": 9, "publishedAt": "2026-12-20T09:05:31Z", "publishedBy": null }
+  ],
+  "next": 9,
+  "limit": 100
+}

@@ -1,0 +1,24 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Text from "@inkrivet/astro/Text.astro";
+import type { PieceProps } from "../../cms/blocks/columns.ts";
+
+interface Props {
+  value: PieceProps<"heading">;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+---
+
+<Text as="h2" class="heading" data-size={value.size} value={value.text} {...ctx.fieldAttrs("text")} />
+
+<style>
+  .heading {
+    margin: 0;
+    font: 500 calc(clamp(1.9rem, 4vw, 2.75rem) * var(--zoom)) / 1.1 var(--display);
+  }
+  h3.heading {
+    font-size: calc(1.5rem * var(--zoom));
+  }
+</style>

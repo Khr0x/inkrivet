@@ -1,0 +1,45 @@
+---
+import icon from "@inkrivet/admin/logo.svg?url";
+
+const { headers } = Astro.response;
+headers.set("cache-control", "private, no-store");
+headers.set("x-robots-tag", "noindex, nofollow");
+headers.set("referrer-policy", "same-origin");
+headers.set("x-content-type-options", "nosniff");
+// In development, Vite inserts scripts into the page.
+if (import.meta.env.PROD) {
+  const policy = [
+    "default-src 'none'",
+    "script-src 'self'",
+    // The dialog utilities set inline styles.
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
+    // Media may come from a CDN.
+    "img-src 'self' data: https:",
+    "connect-src 'self'",
+    // The draft preview.
+    "frame-src 'self'",
+    "form-action 'none'",
+    "frame-ancestors 'none'",
+    "base-uri 'none'",
+  ];
+  headers.set("content-security-policy", policy.join("; "));
+}
+---
+
+<!doctype html>
+<html lang="en" data-inkrivet-studio>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InkRivet</title>
+    <link rel="icon" type="image/svg+xml" href={icon} />
+  </head>
+  <body>
+    <div id="studio"></div>
+    <noscript>The editor needs JavaScript.</noscript>
+    <script>
+      import "@inkrivet/admin";
+    </script>
+  </body>
+</html>

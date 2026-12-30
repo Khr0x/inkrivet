@@ -1,0 +1,57 @@
+---
+import type { FeaturesProps } from "../cms/blocks/features.ts";
+
+type Name = FeaturesProps["items"][number]["drawing"];
+interface Props {
+  name: Name;
+}
+
+/** `[x, y, width, height, solid]`. The same blocks as the board, telling something else. */
+type Rect = [number, number, number, number, solid?: true];
+const drawings: Record<Name, Rect[]> = {
+  retry: [
+    [0, 14, 20, 20],
+    [28, 14, 20, 20],
+    [72, 14, 20, 20],
+    [140, 14, 20, 20, true],
+  ],
+  queue: [
+    [0, 0, 60, 13, true],
+    [60, 17, 40, 13],
+    [100, 34, 60, 13],
+  ],
+  alert: [
+    [0, 30, 14, 14],
+    [22, 30, 14, 14],
+    [44, 30, 14, 14],
+    [66, 30, 14, 14],
+    [88, 30, 14, 14],
+    [116, 0, 44, 44, true],
+  ],
+  logs: [
+    [0, 0, 160, 7, true],
+    [0, 13, 104, 7],
+    [0, 26, 132, 7],
+    [0, 39, 72, 7],
+  ],
+  none: [],
+};
+const rects = drawings[Astro.props.name];
+---
+
+{
+  rects.length > 0 && (
+    <svg viewBox="-1 -1 162 50" aria-hidden="true">
+      {rects.map(([x, y, width, height, solid]) => (
+        <rect {...{ x, y, width, height }} fill={solid ? "currentColor" : "none"} stroke="currentColor" stroke-width="2" />
+      ))}
+    </svg>
+  )
+}
+
+<style>
+  svg {
+    width: min(12rem, 70%);
+    overflow: visible;
+  }
+</style>

@@ -1,0 +1,128 @@
+---
+import LightboxScript from "./LightboxScript.astro";
+import type { RenderContext } from "./registry.ts";
+import { wordsIn } from "./words.ts";
+
+/**
+ * Its `slot` has links to images, each with its small one inside: pressing one shows it large
+ * over the page, and from there the rest. `data-caption` on a link is what is read below.
+ * Without JavaScript, they lead to the image.
+ */
+interface Props {
+  ctx: RenderContext;
+  /** Without it, only its `slot`: for a site that lets choose. */
+  enabled?: boolean;
+}
+
+const { ctx, enabled = true } = Astro.props;
+/** The preview does not allow scripts. */
+const words = wordsIn(ctx.language);
+const works = enabled && !ctx.preview;
+---
+
+<div data-inkrivet-lightbox={works || undefined}>
+  <slot />
+  {
+    works && (
+      <template>
+      <dialog aria-label={words.image} data-of={words.of}>
+        <img alt="" />
+        <p aria-live="polite" />
+        <button type="button" data-by="-1" aria-label={words.previous}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <button type="button" data-by="1" aria-label={words.next}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+        <button type="button" data-close autofocus aria-label={words.close}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </dialog>
+      </template>
+    )
+  }
+</div>
+{works && <LightboxScript />}
+
+<style>
+  dialog {
+    box-sizing: border-box;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 4rem clamp(0.75rem, 6vw, 5rem) 1.25rem;
+    border: 0;
+    background: rgb(12 12 14 / 0.94);
+    color: #fff;
+  }
+  dialog[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: 0.875rem;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  p {
+    margin: 0;
+    max-width: 42rem;
+    min-height: 1.5em;
+    text-align: center;
+  }
+  button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(12 12 14 / 0.7);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #fff;
+    color: #0c0c0e;
+  }
+  button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+  button[hidden] {
+    display: none;
+  }
+  [data-by] {
+    top: calc(50% - 1.375rem);
+  }
+  [data-by="-1"] {
+    left: 0.625rem;
+  }
+  [data-by="1"] {
+    right: 0.625rem;
+  }
+  [data-close] {
+    top: 0.625rem;
+    right: 0.625rem;
+  }
+  svg {
+    width: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+</style>

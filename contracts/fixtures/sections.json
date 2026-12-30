@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "id": 2,
+      "name": "Main opening",
+      "usable": true,
+      "block": {
+        "id": "blk_intro",
+        "type": "hero",
+        "version": 1,
+        "visible": true,
+        "props": {
+          "eyebrow": "Coffee from Chiapas",
+          "title": "From the mountains to your cup.",
+          "description": "Specialty coffee, grown and roasted in Chiapas.",
+          "imageId": "img_farm",
+          "imageAlt": "Ripe coffee cherries in front of the Chiapas mountains",
+          "ctaLabel": "Explore coffees",
+          "ctaHref": "#coffees",
+          "align": "left"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "name": "From another version",
+      "usable": false,
+      "block": {
+        "id": "blk_old",
+        "type": "hero",
+        "version": 9,
+        "visible": true,
+        "props": {}
+      }
+    }
+  ]
+}

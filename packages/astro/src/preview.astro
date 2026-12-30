@@ -1,0 +1,10 @@
+---
+import registry from "virtual:inkrivet/registry";
+import SitePage from "./SitePage.astro";
+import { resolvePreview } from "./preview.ts";
+
+const result = await resolvePreview(Astro, registry, Astro.params.pageId!);
+if (result.kind === "response") return result.response;
+---
+
+<SitePage model={result.model} registry={registry} preview />

@@ -1,0 +1,31 @@
+---
+import type { PieceProps } from "../../cms/pieces.ts";
+
+interface Props {
+  value: PieceProps<"separator">;
+}
+
+const { value } = Astro.props;
+---
+
+{value.look === "line" ? <hr class={value.size} /> : <div class={value.size} />}
+
+<style>
+  .small {
+    --space: 0.5rem;
+  }
+  .medium {
+    --space: 1.25rem;
+  }
+  .large {
+    --space: 2.75rem;
+  }
+  hr {
+    margin: var(--space) 0;
+    border: 0;
+    border-top: 2px solid var(--rule);
+  }
+  div {
+    height: calc(var(--space) * 2);
+  }
+</style>

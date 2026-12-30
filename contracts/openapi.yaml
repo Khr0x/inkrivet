@@ -1,0 +1,829 @@
+openapi: 3.1.0
+info:
+  title: InkRivet
+  version: "1"
+  description: >
+    HTTP contract between the backend, Astro and Studio. The examples in `fixtures/` are
+    checked against these schemas and against the Rust DTOs.
+paths:
+  /internal/v1/ready:
+    get:
+      summary: Compatibility and availability of the backend
+      security: [{ service: [] }]
+      responses:
+        "200": { description: Available, content: { application/json: { schema: { $ref: "#/components/schemas/Readiness" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /internal/v1/live:
+    get:
+      summary: Active release. 503 if the site has not been published yet
+      security: [{ service: [] }]
+      responses:
+        "200": { description: Active release, content: { application/json: { schema: { $ref: "#/components/schemas/LiveRelease" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /internal/v1/releases/{revision}/page:
+    get:
+      summary: Page of one exact release. 404 `page_not_found` if it is not there; 410 if the revision is not published
+      security: [{ service: [] }]
+      parameters:
+        - { $ref: "#/components/parameters/Revision" }
+        - { name: path, in: query, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Page or redirect, content: { application/json: { schema: { $ref: "#/components/schemas/PageResult" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /internal/v1/preview/{pageId}:
+    get:
+      summary: Page of the draft or of a release. Besides the credential, it requires the editor's session
+      security: [{ service: [], session: [] }]
+      parameters:
+        - { name: pageId, in: path, required: true, schema: { type: string } }
+        - { name: release, in: query, description: A release instead of the draft, schema: { $ref: "#/components/schemas/Revision" } }
+        - { name: language, in: query, description: "Another one of the site, which visitors may not see yet", schema: { type: string } }
+      responses:
+        "200": { description: Page, content: { application/json: { schema: { $ref: "#/components/schemas/PreviewResult" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/auth/login:
+    post:
+      summary: Opens a session. 401 if the email or the password do not match; 429 after too many attempts by the visitor; 503 if too many people sign in at once
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/LoginRequest" } } } }
+      responses:
+        "200": { description: Session opened, content: { application/json: { schema: { $ref: "#/components/schemas/SessionInfo" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/auth/logout:
+    post:
+      summary: Closes the session
+      security: [{ session: [], csrf: [] }]
+      responses:
+        "204": { description: Closed }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/auth/invitation:
+    post:
+      summary: Looks up an invitation without spending it. 410 if it expired or was already used
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/InvitationRequest" } } } }
+      responses:
+        "200": { description: Still valid, content: { application/json: { schema: { $ref: "#/components/schemas/Invitation" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/auth/password:
+    post:
+      summary: Spends the invitation, sets the password and opens a session
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/PasswordRequest" } } } }
+      responses:
+        "200": { description: Session opened, content: { application/json: { schema: { $ref: "#/components/schemas/SessionInfo" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/session:
+    get:
+      summary: Current session
+      security: [{ session: [] }]
+      responses:
+        "200": { description: Valid session, content: { application/json: { schema: { $ref: "#/components/schemas/SessionInfo" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/manifest:
+    get:
+      summary: Blocks that can be edited and their rules
+      security: [{ session: [] }]
+      responses:
+        "200": { description: Manifest, content: { application/json: { schema: { $ref: "#/components/schemas/Manifest" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/assets:
+    get:
+      summary: Images in the library, newest first
+      security: [{ session: [] }]
+      parameters:
+        - { name: before, in: query, description: Only the ones older than this image, schema: { type: string } }
+      responses:
+        "200": { description: One part of the library, content: { application/json: { schema: { $ref: "#/components/schemas/AssetList" } } } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      summary: Adds a JPEG, PNG or WebP image of up to 10 MB and 40 megapixels
+      security: [{ session: [], csrf: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        "201": { description: Ready to use, content: { application/json: { schema: { $ref: "#/components/schemas/Asset" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/assets/{id}:
+    get:
+      summary: One image, even if it can no longer be picked
+      security: [{ session: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Image, content: { application/json: { schema: { $ref: "#/components/schemas/Asset" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/draft:
+    get:
+      summary: Current draft, with its revision in `ETag`
+      security: [{ session: [] }]
+      responses:
+        "200":
+          description: Document
+          headers: { ETag: { schema: { type: string, examples: ['"draft-12"'] } } }
+          content: { application/json: { schema: { $ref: "#/components/schemas/Document" } } }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      summary: Replaces the draft if it is still at the revision in `If-Match`
+      security: [{ session: [], csrf: [] }]
+      parameters:
+        - { name: If-Match, in: header, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Document" } } } }
+      responses:
+        "200": { description: Saved, content: { application/json: { schema: { $ref: "#/components/schemas/DraftSaved" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/draft/validate:
+    post:
+      summary: What would happen when publishing the saved draft. Changes nothing
+      security: [{ session: [], csrf: [] }]
+      responses:
+        "200": { description: Summary, content: { application/json: { schema: { $ref: "#/components/schemas/DraftReview" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/releases:
+    get:
+      summary: Releases, newest first. The very first one is the active one
+      security: [{ session: [] }]
+      parameters:
+        - { name: before, in: query, description: Only the ones before this one, schema: { $ref: "#/components/schemas/Revision" } }
+      responses:
+        "200": { description: One part of the history, content: { application/json: { schema: { $ref: "#/components/schemas/ReleaseList" } } } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      summary: Publishes a revision of the draft. If the history has a limit, deletes the oldest versions beyond it
+      security: [{ session: [], csrf: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/PublishRequest" } } } }
+      responses:
+        "200": { description: It was already published, content: { application/json: { schema: { $ref: "#/components/schemas/PublishResponse" } } } }
+        "201": { description: Published, content: { application/json: { schema: { $ref: "#/components/schemas/PublishResponse" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/releases/{revision}:
+    get:
+      summary: The document of a release, exactly as published
+      security: [{ session: [] }]
+      parameters: [{ $ref: "#/components/parameters/Revision" }]
+      responses:
+        "200": { description: Document, content: { application/json: { schema: { $ref: "#/components/schemas/Document" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/releases/{revision}/restore:
+    post:
+      summary: Copies a release into a new draft
+      security: [{ session: [], csrf: [] }]
+      parameters: [{ $ref: "#/components/parameters/Revision" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/RestoreRequest" } } } }
+      responses:
+        "200": { description: New draft, content: { application/json: { schema: { $ref: "#/components/schemas/DraftSaved" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/sections:
+    get:
+      summary: Sections kept to use them again, newest first. There are at most 100
+      security: [{ session: [] }]
+      responses:
+        "200": { description: All of them, content: { application/json: { schema: { $ref: "#/components/schemas/SectionList" } } } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      summary: Keeps a copy of a section
+      security: [{ session: [], csrf: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/SectionRequest" } } } }
+      responses:
+        "201": { description: Kept, content: { application/json: { schema: { $ref: "#/components/schemas/SectionInfo" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/sections/{id}:
+    patch:
+      summary: Renames a saved section
+      security: [{ session: [], csrf: [] }]
+      parameters: [{ $ref: "#/components/parameters/Section" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/SectionRename" } } } }
+      responses:
+        "204": { description: Renamed }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      summary: Deletes a saved section forever. The copies on the pages stay as they are
+      security: [{ session: [], csrf: [] }]
+      parameters: [{ $ref: "#/components/parameters/Section" }]
+      responses:
+        "204": { description: Deleted }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/submissions:
+    get:
+      summary: What visitors sent, newest first
+      security: [{ session: [] }]
+      parameters:
+        - { name: before, in: query, description: Only the ones before this one, schema: { type: integer } }
+      responses:
+        "200": { description: One part of the submissions, content: { application/json: { schema: { $ref: "#/components/schemas/SubmissionList" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/submissions/unread:
+    get:
+      summary: How many submissions are unread
+      security: [{ session: [] }]
+      responses:
+        "200": { description: How many are left, content: { application/json: { schema: { $ref: "#/components/schemas/UnreadCount" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/submissions/retention:
+    get:
+      summary: How many submissions a retention period would already delete. Changes nothing
+      security: [{ session: [] }]
+      parameters:
+        - { name: days, in: query, required: true, schema: { $ref: "#/components/schemas/RetentionDays" } }
+      responses:
+        "200": { description: How many it would delete, content: { application/json: { schema: { $ref: "#/components/schemas/RetentionEffect" } } } }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      summary: Sets how many days submissions are kept and deletes the ones already past it
+      security: [{ session: [], csrf: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/RetentionUpdate" } } } }
+      responses:
+        "200": { description: How many it deleted, content: { application/json: { schema: { $ref: "#/components/schemas/RetentionEffect" } } } }
+        default: { $ref: "#/components/responses/Error" }
+  /_cms/api/v1/submissions/{id}:
+    patch:
+      summary: Marks a submission as read or unread
+      security: [{ session: [], csrf: [] }]
+      parameters: [{ $ref: "#/components/parameters/Submission" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/SubmissionUpdate" } } } }
+      responses:
+        "204": { description: Marked }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      summary: Deletes a submission forever
+      security: [{ session: [], csrf: [] }]
+      parameters: [{ $ref: "#/components/parameters/Submission" }]
+      responses:
+        "204": { description: Deleted }
+        default: { $ref: "#/components/responses/Error" }
+  /api/forms/{formId}:
+    post:
+      summary: Submits a form of the published site
+      description: >
+        The fields are the ones the block declares. `_submission` identifies the submission:
+        repeating it with the same one does not store another. `_language` is the one of the page.
+        With `Accept: application/json`
+        it answers 204 or a contract error; otherwise it redirects to the page or shows the
+        error in HTML.
+      parameters:
+        - { name: formId, in: path, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/x-www-form-urlencoded: { schema: { type: object, additionalProperties: { type: string } } } } }
+      responses:
+        "204": { description: Stored }
+        "303": { description: "Stored, without JavaScript" }
+        default: { $ref: "#/components/responses/Error" }
+components:
+  securitySchemes:
+    service: { type: http, scheme: bearer }
+    session: { type: apiKey, in: cookie, name: __Host-inkrivet }
+    csrf: { type: apiKey, in: header, name: X-CSRF-Token }
+  parameters:
+    Revision: { name: revision, in: path, required: true, schema: { $ref: "#/components/schemas/Revision" } }
+    Section: { name: id, in: path, required: true, schema: { type: integer } }
+    Submission: { name: id, in: path, required: true, schema: { type: integer } }
+  responses:
+    Error:
+      description: Contract error
+      content: { application/json: { schema: { $ref: "#/components/schemas/ErrorBody" } } }
+  schemas:
+    Revision: { type: integer, minimum: 1, maximum: 9007199254740991 }
+    Readiness:
+      type: object
+      additionalProperties: false
+      required: [apiVersion, schemaVersion, manifestId]
+      properties:
+        apiVersion: { type: integer }
+        schemaVersion: { type: integer }
+        manifestId: { type: string }
+    LiveRelease:
+      type: object
+      additionalProperties: false
+      required: [activeRevision, manifestId]
+      properties:
+        activeRevision: { $ref: "#/components/schemas/Revision" }
+        manifestId: { type: string }
+    SessionInfo:
+      type: object
+      additionalProperties: false
+      required: [userId, email, role, csrfToken]
+      properties:
+        userId: { type: string }
+        email: { type: string }
+        role: { enum: [editor, publisher, owner] }
+        csrfToken: { type: string }
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email: { type: string }
+        password: { type: string }
+    InvitationRequest:
+      type: object
+      additionalProperties: false
+      required: [token]
+      properties:
+        token: { type: string }
+    Invitation:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email: { type: string }
+    PasswordRequest:
+      type: object
+      additionalProperties: false
+      required: [token, password]
+      properties:
+        token: { type: string }
+        password: { type: string }
+    AssetList:
+      type: object
+      additionalProperties: false
+      required: [assets, next]
+      properties:
+        assets: { type: array, items: { $ref: "#/components/schemas/Asset" } }
+        next: { description: Sent in `before` to request older ones, type: [string, "null"] }
+    Asset:
+      type: object
+      additionalProperties: false
+      required: [id, name, url, thumbnailUrl, width, height]
+      properties:
+        id: { type: string }
+        name: { type: string, description: "When uploaded, the file name" }
+        url: { type: string }
+        thumbnailUrl: { type: string, description: Small copy for the panel. Same as `url` if there is no other }
+        width: { type: integer }
+        height: { type: integer }
+    Manifest:
+      type: object
+      additionalProperties: false
+      required: [manifestId, schemaVersion, themes, layouts, blocks]
+      properties:
+        manifestId: { type: string }
+        schemaVersion: { type: integer }
+        themes: { type: array, items: { type: string } }
+        style: { $ref: "#/components/schemas/Fields", description: How the whole site looks. Only `select` rules with `style` }
+        layouts: { type: array, items: { type: string } }
+        blocks: { type: array, items: { $ref: "#/components/schemas/BlockDefinition" } }
+        collections: { type: array, items: { $ref: "#/components/schemas/Collection" } }
+    Collection:
+      type: object
+      description: Pages of the same kind, such as the posts of a blog
+      additionalProperties: false
+      required: [name, label, item, path, block, title]
+      properties:
+        name: { type: string }
+        label: { type: string, description: What the panel calls all of them }
+        item: { type: string, description: What it calls one of them }
+        path: { type: string, description: New ones go inside }
+        block: { type: string, description: The type of their first section. Only they can have it }
+        title: { type: string, description: The field of that section with its name }
+        description: { type: string, description: The one search engines show }
+        date: { type: string, description: The one they are sorted by. Without it, by their order in the document }
+        start:
+          type: object
+          description: The section a new one brings below. Only the panel uses it
+          additionalProperties: false
+          required: [block, pieces, props]
+          properties:
+            block: { type: string }
+            pieces: { type: array, items: { type: string } }
+            props: { type: object, additionalProperties: { type: string } }
+    Language:
+      type: object
+      additionalProperties: false
+      required: [code, label]
+      properties:
+        code: { type: string, description: "`es` or `pt-br`: it starts its addresses" }
+        label: { type: string, description: What its speakers call it }
+        visible: { type: boolean, description: Whether visitors can see it. The main one, always }
+    BlockDefinition:
+      type: object
+      additionalProperties: false
+      required: [type, version, label, fields]
+      properties:
+        type: { type: string }
+        version: { type: integer }
+        label: { type: string }
+        fields: { $ref: "#/components/schemas/Fields" }
+    Fields: { type: object, additionalProperties: { $ref: "#/components/schemas/Field" } }
+    Field:
+      type: object
+      additionalProperties: false
+      required: [label, required, rule]
+      properties:
+        label: { type: string }
+        required: { type: boolean }
+        rule: { $ref: "#/components/schemas/Rule" }
+    Rule:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [kind, maxLength, trim]
+          properties:
+            kind: { const: text }
+            maxLength: { type: integer }
+            trim: { type: boolean }
+            format:
+              type: object
+              description: Accepts bold, italics, underline, strikethrough and links. Without it, the text is plain
+              additionalProperties: false
+              required: [levels]
+              properties:
+                levels: { type: array, description: Heading levels it can have. The first one is the default, items: { enum: [1, 2, 3, 4, 5, 6] } }
+                colors: { type: array, description: Those some of its words can have, items: { $ref: "#/components/schemas/SelectOption" } }
+        - type: object
+          additionalProperties: false
+          required: [kind, min, max]
+          properties:
+            kind: { const: integer }
+            min: { type: integer }
+            max: { type: integer }
+            decimals: { type: integer, description: How many decimals the editor shows }
+        - type: object
+          additionalProperties: false
+          required: [kind, options]
+          properties:
+            kind: { const: select }
+            options: { type: array, items: { $ref: "#/components/schemas/SelectOption" } }
+            style: { type: boolean, description: How the section looks. Without a value it is the first option }
+        - type: object
+          additionalProperties: false
+          required: [kind]
+          properties:
+            kind: { const: link }
+        - type: object
+          additionalProperties: false
+          required: [kind]
+          properties:
+            kind: { const: anchor }
+        - type: object
+          additionalProperties: false
+          required: [kind]
+          properties:
+            kind: { const: media }
+        - type: object
+          additionalProperties: false
+          required: [kind]
+          description: A video on YouTube or Vimeo, by its canonical address
+          properties:
+            kind: { const: video }
+        - type: object
+          additionalProperties: false
+          required: [kind]
+          description: "A day: `2026-03-31`"
+          properties:
+            kind: { const: date }
+        - type: object
+          additionalProperties: false
+          required: [kind, collection]
+          description: |
+            Stored as how many are shown, or nothing for all of them. The public page receives
+            the entries in its place, as `{ href, props }`
+          properties:
+            kind: { const: entries }
+            collection: { type: string }
+        - type: object
+          additionalProperties: false
+          required: [kind, maxItems, fields]
+          properties:
+            kind: { const: list }
+            maxItems: { type: integer }
+            fields: { $ref: "#/components/schemas/Fields" }
+        - type: object
+          additionalProperties: false
+          required: [kind, maxItems, start]
+          properties:
+            kind: { const: questions }
+            maxItems: { type: integer }
+            start: { type: array, description: The ones a new section starts with, items: { $ref: "#/components/schemas/StartQuestion" } }
+        - type: object
+          additionalProperties: false
+          required: [kind, maxItems, pieces]
+          properties:
+            kind: { const: columns }
+            maxItems: { type: integer }
+            pieces: { type: array, description: What can go inside a column, items: { $ref: "#/components/schemas/PieceDefinition" } }
+    SelectOption:
+      type: object
+      additionalProperties: false
+      required: [value, label]
+      properties:
+        value: { type: string }
+        label: { type: string }
+        colors: { type: array, items: { type: string }, description: Sample for the panel }
+    PieceDefinition:
+      type: object
+      additionalProperties: false
+      required: [type, label, fields]
+      properties:
+        type: { type: string }
+        label: { type: string }
+        fields: { $ref: "#/components/schemas/Fields" }
+    StartQuestion:
+      type: object
+      additionalProperties: false
+      required: [kind, label, required, options]
+      properties:
+        kind: { enum: [name, text, message, email, phone, choice] }
+        label: { type: string }
+        required: { type: boolean }
+        options: { type: array, items: { type: string } }
+    DraftSaved:
+      type: object
+      additionalProperties: false
+      required: [revision]
+      properties:
+        revision: { $ref: "#/components/schemas/Revision" }
+    DraftReview:
+      type: object
+      additionalProperties: false
+      required: [revision, issues, changedPaths, published]
+      properties:
+        revision: { $ref: "#/components/schemas/Revision" }
+        issues: { type: array, items: { $ref: "#/components/schemas/Issue" } }
+        changedPaths: { type: array, items: { type: string } }
+        published: { oneOf: [{ $ref: "#/components/schemas/Document" }, { type: "null" }] }
+    PublishRequest:
+      type: object
+      additionalProperties: false
+      required: [expectedRevision]
+      properties:
+        expectedRevision: { $ref: "#/components/schemas/Revision" }
+    PublishResponse:
+      type: object
+      additionalProperties: false
+      required: [publishedRevision, activeRevision, changedPaths, replayed]
+      properties:
+        publishedRevision: { $ref: "#/components/schemas/Revision" }
+        activeRevision: { $ref: "#/components/schemas/Revision" }
+        changedPaths: { type: array, items: { type: string } }
+        replayed: { type: boolean }
+    ReleaseList:
+      type: object
+      additionalProperties: false
+      required: [releases, next, limit]
+      properties:
+        releases: { type: array, items: { $ref: "#/components/schemas/ReleaseInfo" } }
+        next: { description: Sent in `before` to request older ones, oneOf: [{ $ref: "#/components/schemas/Revision" }, { type: "null" }] }
+        limit: { description: "How many are kept; with null, all of them", type: [integer, "null"], minimum: 1 }
+    ReleaseInfo:
+      type: object
+      additionalProperties: false
+      required: [revision, publishedAt, publishedBy]
+      properties:
+        revision: { $ref: "#/components/schemas/Revision" }
+        publishedAt: { type: string, format: date-time }
+        publishedBy: { type: [string, "null"], description: Email of who published it }
+    SectionList:
+      type: object
+      additionalProperties: false
+      required: [sections]
+      properties:
+        sections: { type: array, items: { $ref: "#/components/schemas/SectionInfo" } }
+    SectionInfo:
+      type: object
+      additionalProperties: false
+      required: [id, name, usable, block]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        usable: { type: boolean, description: "`false` if the site changed and no longer accepts it" }
+        block: { $ref: "#/components/schemas/Block" }
+    SectionRequest:
+      type: object
+      additionalProperties: false
+      required: [name, block]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        block: { $ref: "#/components/schemas/Block" }
+    SectionRename:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+    SubmissionList:
+      type: object
+      additionalProperties: false
+      required: [submissions, next, unread, retentionDays]
+      properties:
+        submissions: { type: array, items: { $ref: "#/components/schemas/SubmissionInfo" } }
+        next: { description: Sent in `before` to request older ones, type: [integer, "null"] }
+        unread: { type: integer, description: "Unread, counting the ones that are not in this part" }
+        retentionDays: { description: Days they are kept, oneOf: [{ $ref: "#/components/schemas/RetentionDays" }, { type: "null" }] }
+    UnreadCount:
+      type: object
+      additionalProperties: false
+      required: [unread]
+      properties:
+        unread: { type: integer }
+    RetentionDays: { type: integer, minimum: 1, maximum: 3650 }
+    RetentionUpdate:
+      type: object
+      additionalProperties: false
+      required: [days]
+      properties:
+        days: { description: With null they stop being deleted automatically, oneOf: [{ $ref: "#/components/schemas/RetentionDays" }, { type: "null" }] }
+    RetentionEffect:
+      type: object
+      additionalProperties: false
+      required: [deleted]
+      properties:
+        deleted: { type: integer }
+    SubmissionInfo:
+      type: object
+      additionalProperties: false
+      required: [id, sentAt, form, page, read, answers]
+      properties:
+        id: { type: integer }
+        sentAt: { type: string, format: date-time }
+        form: { type: string }
+        page: { type: string }
+        read: { type: boolean }
+        answers:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [label, kind, value]
+            properties: { label: { type: string }, kind: { enum: [text, email, phone] }, value: { type: string } }
+    SubmissionUpdate:
+      type: object
+      additionalProperties: false
+      required: [read]
+      properties:
+        read: { type: boolean }
+    RestoreRequest:
+      type: object
+      additionalProperties: false
+      required: [expectedDraftRevision]
+      properties:
+        expectedDraftRevision: { $ref: "#/components/schemas/Revision" }
+    PageResult:
+      oneOf:
+        - { $ref: "#/components/schemas/PublicPage" }
+        - { $ref: "#/components/schemas/PageRedirect" }
+    PageRedirect:
+      type: object
+      additionalProperties: false
+      required: [kind, location]
+      properties:
+        kind: { const: redirect }
+        location: { type: string }
+    PreviewResult:
+      type: object
+      additionalProperties: false
+      required: [revision, manifestId, page]
+      properties:
+        revision: { $ref: "#/components/schemas/Revision" }
+        manifestId: { type: string }
+        page: { $ref: "#/components/schemas/PublicPage" }
+    PublicPage:
+      type: object
+      additionalProperties: false
+      required: [kind, language, languages, home, theme, style, name, footer, navigation, path, layout, seo, blocks, media]
+      properties:
+        kind: { const: page }
+        language: { type: string }
+        languages:
+          type: array
+          description: The same page in each language, the main one first. Empty if there is only one
+          items:
+            type: object
+            additionalProperties: false
+            required: [code, label, path]
+            properties: { code: { type: string }, label: { type: string }, path: { type: string } }
+        home: { type: string, description: Path of the home page in this language }
+        theme: { type: string }
+        style: { type: object, additionalProperties: { type: string }, description: Only what was chosen }
+        name: { type: string }
+        footer: { type: string }
+        navigation:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [label, href]
+            properties: { label: { type: string }, href: { type: string } }
+        path: { type: string }
+        layout: { type: string }
+        seo: { $ref: "#/components/schemas/Seo" }
+        blocks:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, type, version, props]
+            properties:
+              id: { type: string }
+              type: { type: string }
+              version: { type: integer }
+              props: { type: object, additionalProperties: true }
+        media:
+          type: object
+          additionalProperties: { $ref: "#/components/schemas/PublicImage" }
+    PublicImage:
+      type: object
+      additionalProperties: false
+      required: [url, width, height]
+      properties: { url: { type: string }, width: { type: integer }, height: { type: integer } }
+    Seo:
+      type: object
+      additionalProperties: false
+      required: [title, description, index]
+      properties: { title: { type: string }, description: { type: string }, index: { type: boolean } }
+    Block:
+      type: object
+      additionalProperties: false
+      required: [id, type, version, visible, props]
+      properties:
+        id: { type: string }
+        type: { type: string }
+        version: { type: integer }
+        visible: { type: boolean }
+        props: { type: object, additionalProperties: true, description: "`@es` has its texts in that language" }
+    Document:
+      type: object
+      additionalProperties: false
+      required: [schemaVersion, theme, globals, pages, redirects]
+      properties:
+        schemaVersion: { const: 1 }
+        theme: { type: string }
+        style:
+          type: object
+          additionalProperties: { type: string }
+          description: How the whole site looks, by the name of each option of the manifest. What is missing uses the first one
+        languages:
+          type: array
+          maxItems: 20
+          description: |
+            The first one is the main one, which texts are written in. The others are those it can
+            be translated into. Without any the site is in English.
+          items: { $ref: "#/components/schemas/Language" }
+        globals:
+          type: object
+          additionalProperties: false
+          required: [name, navigation, footer]
+          properties:
+            name: { type: string }
+            navigation:
+              type: array
+              items:
+                type: object
+                additionalProperties: false
+                description: To a page with `pageId`, or outside the site with `id` and `href`
+                required: [label]
+                properties:
+                  pageId: { type: string }
+                  id: { type: string }
+                  href: { type: string }
+                  label: { type: string }
+                  translations: { type: object, additionalProperties: { type: string }, description: The label by language }
+            footer: { type: string }
+            translations:
+              type: object
+              additionalProperties: { type: object, additionalProperties: false, properties: { footer: { type: string } } }
+        pages:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, path, layout, seo, blocks]
+            properties:
+              id: { type: string }
+              path: { type: string }
+              layout: { type: string }
+              collection: { type: string, description: The one it is an entry of. Its first section is the block of the collection }
+              hidden: { type: boolean, description: Visitors cannot see it and publishing does not check it. Never the home page }
+              seo: { $ref: "#/components/schemas/Seo", description: "Of an entry, what is empty comes from its fields" }
+              translations:
+                type: object
+                description: What search engines show, by language
+                additionalProperties: { type: object, additionalProperties: false, properties: { title: { type: string }, description: { type: string } } }
+              blocks: { type: array, items: { $ref: "#/components/schemas/Block" } }
+        redirects:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [from, pageId]
+            properties: { from: { type: string }, pageId: { type: string } }
+    ErrorBody:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code:
+          enum: [invalid_request, unauthenticated, forbidden, not_found, page_not_found, conflict, gone, stale_revision, too_large, unsupported_media, validation_failed, revision_required, rate_limited, unavailable]
+        message: { type: string }
+        issues: { type: array, items: { $ref: "#/components/schemas/Issue" } }
+    Issue:
+      type: object
+      additionalProperties: false
+      required: [code, field]
+      properties:
+        code:
+          enum: [unsupported_schema, invalid_id, duplicate_id, invalid_path, reserved_path, duplicate_path, unknown_block, unknown_field, invalid_type, required, too_long, too_many_items, out_of_range, invalid_option, invalid_link, broken_link, invalid_anchor, duplicate_anchor, missing_media, missing_page, invalid_email, invalid_phone]
+        pageId: { type: string }
+        blockId: { type: string }
+        field: { type: string }

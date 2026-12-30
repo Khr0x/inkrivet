@@ -1,0 +1,34 @@
+name: Something does not work
+description: A mistake in the panel, the public site or the server
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: For a vulnerability, do not write it here. Follow SECURITY.md instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: And what you expected instead. A screenshot helps.
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      placeholder: |
+        1. Open the panel
+        2. Choose a section
+        3. …
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes:
+      label: Commit, browser and system
+      placeholder: 1a2b3c4, Chrome 140, macOS
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Messages in the console or the server
+      description: Remove passwords, keys and personal data first.
+      render: text

@@ -1,0 +1,104 @@
+---
+import type { RenderContext } from "@inkrivet/astro";
+import Text from "@inkrivet/astro/Text.astro";
+import type { HeroProps } from "../cms/blocks/hero.ts";
+import { lookAttrs } from "../cms/look.ts";
+import Backdrop from "./Backdrop.astro";
+import Board from "./Board.astro";
+
+interface Props {
+  value: HeroProps;
+  ctx: RenderContext;
+}
+
+const { value, ctx } = Astro.props;
+---
+
+<section class:list={["ground", { drawn: value.jobs.length > 0 }]} {...lookAttrs(value)} {...ctx.blockAttrs()}>
+  <Backdrop value={value} ctx={ctx} />
+  <div class="copy" data-align={value.align}>
+    <Text as="h1" class="display title" data-title-size={value.titleSize} value={value.title} {...ctx.fieldAttrs("title")} />
+    <div class="side">
+      {value.description && <Text as="p" class="lead" data-description-size={value.descriptionSize} value={value.description} {...ctx.fieldAttrs("description")} />}
+      <p class="actions">
+        <a class="button" href={value.ctaHref} {...ctx.fieldAttrs("ctaLabel")}>{value.ctaLabel}</a>
+        {value.moreLabel && value.moreHref && <a class="more" href={value.moreHref} {...ctx.fieldAttrs("moreLabel")}>{value.moreLabel}</a>}
+      </p>
+    </div>
+  </div>
+  {
+    value.jobs.length > 0 && (
+      <div class="wide" {...ctx.fieldAttrs("jobs")}>
+        <Board ctx={ctx} jobs={value.jobs} moving={value.motion === "moving"} />
+      </div>
+    )
+  }
+  {value.caption && <p class="caption" {...ctx.fieldAttrs("caption")}>{value.caption}</p>}
+</section>
+
+<style>
+  section {
+    --gap-above: clamp(2.5rem, 6vw, 5.5rem);
+    --gap-below: clamp(2.5rem, 5vw, 4.5rem);
+    padding: var(--space-above) var(--edge) var(--space-below);
+  }
+  /* The board already closes the section: only more space than usual is added to it. */
+  .drawn {
+    padding-bottom: max(0px, var(--space-below) - var(--gap-below));
+  }
+  .copy {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 2.75rem);
+  }
+  .drawn .copy {
+    padding-bottom: var(--gap-below);
+  }
+  .wide {
+    margin-inline: calc(var(--edge) * -1);
+  }
+  .copy .title {
+    max-width: 13ch;
+    --base: clamp(2.5rem, 8.4vw, 8.25rem);
+    font-size: calc(var(--base) * (1 + (var(--zoom) - 1) / 2));
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+  .copy h2.title {
+    --base: clamp(2.25rem, 6vw, 5.5rem);
+  }
+  .side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+  [data-align="center"] .side {
+    flex-direction: column;
+    align-items: center;
+  }
+  [data-align="right"] .side {
+    flex-direction: row-reverse;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin: 0;
+  }
+  .more {
+    padding-block: 0.6rem;
+    font-weight: 650;
+    text-decoration-thickness: 2px;
+  }
+  .more:hover {
+    text-decoration-color: var(--alert);
+  }
+  .caption {
+    margin: 0;
+    padding: 1rem 0 2rem;
+    color: var(--soft);
+    font-size: 0.9375rem;
+  }
+</style>

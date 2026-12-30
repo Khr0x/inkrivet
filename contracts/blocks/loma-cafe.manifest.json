@@ -1,0 +1,863 @@
+{
+  "manifestId": "loma-cafe-ae32812740c9",
+  "schemaVersion": 1,
+  "themes": [
+    "loma"
+  ],
+  "style": {
+    "palette": {
+      "label": "Colors",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "leaf",
+            "label": "Leaf",
+            "colors": [
+              "#17352b",
+              "#b3261e",
+              "#eef1ea"
+            ]
+          },
+          {
+            "value": "cocoa",
+            "label": "Cocoa",
+            "colors": [
+              "#3a2117",
+              "#9c4a10",
+              "#f6efe5"
+            ]
+          },
+          {
+            "value": "lake",
+            "label": "Lake",
+            "colors": [
+              "#12304a",
+              "#0b6a7c",
+              "#ebf1f5"
+            ]
+          }
+        ],
+        "style": true
+      }
+    },
+    "font": {
+      "label": "Headings",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "serif",
+            "label": "With serifs"
+          },
+          {
+            "value": "plain",
+            "label": "Plain"
+          }
+        ],
+        "style": true
+      }
+    },
+    "buttons": {
+      "label": "Buttons",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "soft",
+            "label": "Soft corners"
+          },
+          {
+            "value": "square",
+            "label": "Square"
+          },
+          {
+            "value": "pill",
+            "label": "Pill"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerLayout": {
+      "label": "Layout",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "apart",
+            "label": "Apart"
+          },
+          {
+            "value": "center",
+            "label": "Centered"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerBackground": {
+      "label": "Background",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "paper",
+            "label": "Paper"
+          },
+          {
+            "value": "white",
+            "label": "White"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ],
+        "style": true
+      }
+    },
+    "headerSpace": {
+      "label": "Padding",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "normal",
+            "label": "MD"
+          },
+          {
+            "value": "compact",
+            "label": "SM"
+          },
+          {
+            "value": "roomy",
+            "label": "LG"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerLayout": {
+      "label": "Alignment",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerBackground": {
+      "label": "Background",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "paper",
+            "label": "Paper"
+          },
+          {
+            "value": "white",
+            "label": "White"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ],
+        "style": true
+      }
+    },
+    "footerSpace": {
+      "label": "Padding",
+      "required": false,
+      "rule": {
+        "kind": "select",
+        "options": [
+          {
+            "value": "normal",
+            "label": "MD"
+          },
+          {
+            "value": "compact",
+            "label": "SM"
+          },
+          {
+            "value": "roomy",
+            "label": "LG"
+          }
+        ],
+        "style": true
+      }
+    }
+  },
+  "layouts": [
+    "default"
+  ],
+  "blocks": [
+    {
+      "type": "hero",
+      "version": 1,
+      "label": "Hero",
+      "fields": {
+        "eyebrow": {
+          "label": "Eyebrow",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 60,
+            "trim": true
+          }
+        },
+        "title": {
+          "label": "Title",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 100,
+            "trim": true,
+            "format": {
+              "levels": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "description": {
+          "label": "Description",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 280,
+            "trim": true,
+            "format": {
+              "levels": []
+            }
+          }
+        },
+        "imageId": {
+          "label": "Background image",
+          "required": true,
+          "rule": {
+            "kind": "media"
+          }
+        },
+        "imageAlt": {
+          "label": "Alternative text",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 160,
+            "trim": true
+          }
+        },
+        "ctaLabel": {
+          "label": "Main button",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 40,
+            "trim": true
+          }
+        },
+        "ctaHref": {
+          "label": "Link",
+          "required": true,
+          "rule": {
+            "kind": "link"
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              }
+            ],
+            "style": true
+          }
+        },
+        "titleSize": {
+          "label": "Title size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    },
+    {
+      "type": "products",
+      "version": 1,
+      "label": "Products",
+      "fields": {
+        "anchor": {
+          "label": "Anchor",
+          "required": false,
+          "rule": {
+            "kind": "anchor"
+          }
+        },
+        "title": {
+          "label": "Title",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 100,
+            "trim": true,
+            "format": {
+              "levels": [
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "items": {
+          "label": "Products",
+          "required": true,
+          "rule": {
+            "kind": "list",
+            "maxItems": 50,
+            "fields": {
+              "name": {
+                "label": "Name",
+                "required": true,
+                "rule": {
+                  "kind": "text",
+                  "maxLength": 80,
+                  "trim": true
+                }
+              },
+              "priceMinor": {
+                "label": "Price",
+                "required": true,
+                "rule": {
+                  "kind": "integer",
+                  "min": 0,
+                  "max": 100000000,
+                  "decimals": 2
+                }
+              },
+              "currency": {
+                "label": "Currency",
+                "required": true,
+                "rule": {
+                  "kind": "select",
+                  "options": [
+                    {
+                      "value": "MXN",
+                      "label": "Mexican pesos (MXN)"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "paper",
+                "label": "Paper"
+              },
+              {
+                "value": "white",
+                "label": "White"
+              }
+            ],
+            "style": true
+          }
+        },
+        "spacing": {
+          "label": "Padding",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "compact",
+                "label": "SM"
+              },
+              {
+                "value": "roomy",
+                "label": "LG"
+              }
+            ],
+            "style": true
+          }
+        },
+        "titleSize": {
+          "label": "Title size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    },
+    {
+      "type": "contact",
+      "version": 1,
+      "label": "Contact form",
+      "fields": {
+        "anchor": {
+          "label": "Anchor",
+          "required": false,
+          "rule": {
+            "kind": "anchor"
+          }
+        },
+        "title": {
+          "label": "Title",
+          "required": true,
+          "rule": {
+            "kind": "text",
+            "maxLength": 100,
+            "trim": true,
+            "format": {
+              "levels": [
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "description": {
+          "label": "Description",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 280,
+            "trim": true,
+            "format": {
+              "levels": []
+            }
+          }
+        },
+        "questions": {
+          "label": "Questions",
+          "required": true,
+          "rule": {
+            "kind": "questions",
+            "maxItems": 20,
+            "start": [
+              {
+                "kind": "name",
+                "label": "Name",
+                "required": true,
+                "options": []
+              },
+              {
+                "kind": "email",
+                "label": "Email",
+                "required": true,
+                "options": []
+              },
+              {
+                "kind": "phone",
+                "label": "Phone",
+                "required": false,
+                "options": []
+              },
+              {
+                "kind": "message",
+                "label": "Message",
+                "required": true,
+                "options": []
+              }
+            ]
+          }
+        },
+        "submitLabel": {
+          "label": "Button",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 40,
+            "trim": true
+          }
+        },
+        "sentMessage": {
+          "label": "Message once received",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 200,
+            "trim": true
+          }
+        },
+        "privacy": {
+          "label": "Privacy notice",
+          "required": false,
+          "rule": {
+            "kind": "text",
+            "maxLength": 400,
+            "trim": true
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "paper",
+                "label": "Paper"
+              },
+              {
+                "value": "white",
+                "label": "White"
+              }
+            ],
+            "style": true
+          }
+        },
+        "spacing": {
+          "label": "Padding",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "compact",
+                "label": "SM"
+              },
+              {
+                "value": "roomy",
+                "label": "LG"
+              }
+            ],
+            "style": true
+          }
+        },
+        "titleSize": {
+          "label": "Title size",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "small",
+                "label": "SM"
+              },
+              {
+                "value": "large",
+                "label": "LG"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    },
+    {
+      "type": "columns",
+      "version": 1,
+      "label": "Columns",
+      "fields": {
+        "columns": {
+          "label": "Columns",
+          "required": true,
+          "rule": {
+            "kind": "columns",
+            "maxItems": 4,
+            "pieces": [
+              {
+                "type": "heading",
+                "label": "Heading",
+                "fields": {
+                  "text": {
+                    "label": "Heading",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 100,
+                      "trim": true,
+                      "format": {
+                        "levels": [
+                          2,
+                          3
+                        ]
+                      }
+                    }
+                  },
+                  "size": {
+                    "label": "Size",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "normal",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "label": "Text",
+                "fields": {
+                  "text": {
+                    "label": "Text",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 600,
+                      "trim": true,
+                      "format": {
+                        "levels": [],
+                        "colors": [
+                          {
+                            "value": "accent",
+                            "label": "Accent"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "size": {
+                    "label": "Size",
+                    "required": false,
+                    "rule": {
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "normal",
+                          "label": "MD"
+                        },
+                        {
+                          "value": "small",
+                          "label": "SM"
+                        },
+                        {
+                          "value": "large",
+                          "label": "LG"
+                        }
+                      ],
+                      "style": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "image",
+                "label": "Image",
+                "fields": {
+                  "imageId": {
+                    "label": "Image",
+                    "required": true,
+                    "rule": {
+                      "kind": "media"
+                    }
+                  },
+                  "alt": {
+                    "label": "Alternative text",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 160,
+                      "trim": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "button",
+                "label": "Button",
+                "fields": {
+                  "label": {
+                    "label": "Text",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 40,
+                      "trim": true
+                    }
+                  },
+                  "href": {
+                    "label": "Link",
+                    "required": true,
+                    "rule": {
+                      "kind": "link"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "video",
+                "label": "Video",
+                "fields": {
+                  "url": {
+                    "label": "Video",
+                    "required": true,
+                    "rule": {
+                      "kind": "video"
+                    }
+                  },
+                  "title": {
+                    "label": "Title",
+                    "required": true,
+                    "rule": {
+                      "kind": "text",
+                      "maxLength": 100,
+                      "trim": true
+                    }
+                  },
+                  "imageId": {
+                    "label": "Cover",
+                    "required": false,
+                    "rule": {
+                      "kind": "media"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "background": {
+          "label": "Background",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "paper",
+                "label": "Paper"
+              },
+              {
+                "value": "white",
+                "label": "White"
+              }
+            ],
+            "style": true
+          }
+        },
+        "spacing": {
+          "label": "Padding",
+          "required": false,
+          "rule": {
+            "kind": "select",
+            "options": [
+              {
+                "value": "normal",
+                "label": "MD"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "compact",
+                "label": "SM"
+              },
+              {
+                "value": "roomy",
+                "label": "LG"
+              }
+            ],
+            "style": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+---
+import type { PublicPage } from "@inkrivet/client";
+
+interface Props {
+  page: PublicPage;
+}
+
+const { path, seo, languages } = Astro.props.page;
+// The origin comes from `site` in the configuration, never from the `Host` header.
+const addressOf = (path: string) => Astro.site && new URL(path, Astro.site).href;
+const canonical = addressOf(path);
+---
+
+<title>{seo.title}</title>
+{seo.description && <meta name="description" content={seo.description} />}
+{!seo.index && <meta name="robots" content="noindex" />}
+{seo.index && canonical && <link rel="canonical" href={canonical} />}
+{
+  // So that search engines offer each person the one in their language.
+  seo.index &&
+    canonical &&
+    languages.map(({ code, path }) => <link rel="alternate" hreflang={code} href={addressOf(path)} />)
+}
+{seo.index && canonical && languages[0] && <link rel="alternate" hreflang="x-default" href={addressOf(languages[0].path)} />}
