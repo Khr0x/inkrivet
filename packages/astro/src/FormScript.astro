@@ -1,0 +1,5 @@
+<script>
+  import { enhance } from "./form-client.ts";
+
+  document.querySelectorAll<HTMLFormElement>("form[data-inkrivet-form]").forEach(enhance);
+</script>

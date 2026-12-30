@@ -1,0 +1,77 @@
+---
+import { LIMITS, type Question } from "@inkrivet/sdk";
+import FormScript from "./FormScript.astro";
+import type { RenderContext } from "./registry.ts";
+import { wordsIn } from "./words.ts";
+
+interface Props {
+  ctx: RenderContext;
+  /** The `questions` field of the block. It may be missing in a draft. */
+  questions?: readonly Question[];
+  /** Text of the button. */
+  submit?: string;
+  /** What people read after sending it. */
+  sent?: string;
+  /** The field with the text of the button, to reach it from the preview. */
+  submitField?: string;
+}
+
+/**
+ * Unstyled form: the site brings the styles. It works without JavaScript; with it, it is
+ * sent without leaving the page. The `slot` goes before the button.
+ */
+const { ctx, questions = [], submit, sent, submitField } = Astro.props;
+const words = wordsIn(ctx.language);
+const done = !ctx.preview && Astro.url.searchParams.get("sent") === ctx.id;
+/** Which of the visitor's details their browser can fill it with. */
+const AUTOCOMPLETE: Partial<Record<Question["kind"], string>> = { name: "name", email: "email", phone: "tel" };
+const inputs = questions.map(({ id: name, kind, label, required, options, names = options }) => {
+  const id = `${ctx.id}-${name}`;
+  return { id, kind, label, options, names, attrs: { id, name, required, autocomplete: AUTOCOMPLETE[kind] } };
+});
+---
+
+<div id={ctx.preview ? undefined : ctx.id}>
+  <p data-form-sent role="status" tabindex="-1" hidden={!done}>{sent || words.sent}</p>
+  <form
+    method="post"
+    action={ctx.preview ? undefined : `/api/forms/${ctx.id}`}
+    hidden={done}
+    data-inkrivet-form
+  >
+    {
+      inputs.map(({ id, kind, label, options, names, attrs }) => (
+        // In the preview they are not filled in, only looked at.
+        <div inert={ctx.preview}>
+          <label for={id}>
+            {label}
+            {!attrs.required && <small>&nbsp;{words.optional}</small>}
+          </label>
+          {(kind === "name" || kind === "text") && <input {...attrs} type="text" maxlength={LIMITS[kind]} />}
+          {kind === "message" && <textarea {...attrs} maxlength={LIMITS.message} rows="5" />}
+          {kind === "email" && <input {...attrs} type="email" maxlength="254" />}
+          {kind === "phone" && <input {...attrs} type="tel" maxlength="40" />}
+          {kind === "choice" && (
+            <select {...attrs}>
+              <option value="">{words.choose}</option>
+              {/* With `value`: without it, the browser collapses consecutive spaces. */}
+              {options.map((option, i) => (
+                <option value={option}>{names[i]}</option>
+              ))}
+            </select>
+          )}
+        </div>
+      ))
+    }
+    {/* Trap for programs that fill in everything. People do not see it. */}
+    <div aria-hidden="true" inert={ctx.preview} style="position:absolute;left:-9999px">
+      <label>{words.trap} <input name="_website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    {!ctx.preview && <input type="hidden" name="_language" value={ctx.language} />}
+    <slot />
+    <p data-form-problem role="alert" hidden></p>
+    <button type={ctx.preview ? "button" : "submit"} {...(submitField && ctx.fieldAttrs(submitField))}>{submit || words.send}</button>
+  </form>
+</div>
+{/* The preview does not allow scripts. */}
+{!ctx.preview && <FormScript />}
